@@ -1,0 +1,438 @@
+/* ===== FUBO CTV COMPONENT LIBRARY (prefix fc-), rebuilt from the CTV Components Figma file =====
+   Figma: BwOiPms9D7s1c5a4Raqrkh (page "Master Figma Components"). Values read per component with Figma Dev Mode
+   (get_design_context). Every block cites its Figma node id. Design target: 1920x1080, D-pad focus = class `f`.
+   Variable names mirror Figma variable names (semantic/live -> --fc-live ...). Tokens: see tokens.css (theme Connected TV).
+   Provenance: MEASURED = read from Figma variant; DERIVED = from tokens/earlier verified work; see SPEC.md. */
+:root {
+  --fc-font: "FT Regola Neue", -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* colors (Figma variable -> value) */
+  --fc-bg: #080a13;                       /* neutral-darkest */
+  --fc-neutral-darker: #161822;           /* neutral-darker */
+  --fc-neutral-medium-dark: #242733;      /* neutral-medium-dark */
+  --fc-text: #fafbff;                     /* text/normal, neutral-lightest, bg/focused */
+  --fc-text-inverse: #080a13;             /* text/inverse */
+  --fc-text-disabled: rgba(255,255,255,.3);        /* text/disabled */
+  --fc-text-inverse-disabled: rgba(0,0,0,.3);      /* text/inverse-disabled */
+  --fc-on-brand: #ffffff;                 /* text/on-brand-bg */
+  --fc-focus: #fafbff;                    /* bg/focused */
+  --fc-brand: #e03100;                    /* semantic/brand-dark */
+  --fc-live: #e03100;                     /* semantic/live */
+  --fc-white-o10: rgba(255,255,255,.1);
+  --fc-white-o15: rgba(255,255,255,.15);
+  --fc-white-o30: rgba(255,255,255,.3);
+  --fc-black-o30: rgba(0,0,0,.3);
+  --fc-scrim-lighter: rgba(0,0,0,.4);     /* bg/scrim/overlay/lighter */
+  /* spacing / radius / border */
+  --fc-space-xxxs: 4px; --fc-space-xxs: 8px; --fc-space-xs: 12px; --fc-space-demi: 24px; --fc-space-md: 32px;
+  --fc-radius-circle: 500px;
+  --fc-border-sm: 2px; --fc-border-lg: 4px;
+}
+.fc-ico { width: 40px; height: 40px; flex: none; fill: currentColor; display: block; }
+
+/* ---------- BUTTON (Figma 34554:31579 · set Hierarchy x State) ----------
+   Branded / Primary / Secondary / Tertiary x Default / Focused / Disabled / Focused-Disabled
+   80px high, padding 24/32, gap 12, radius circle, icon 40, label 28px Semibold lh1.25 ls .28px.
+   Modifiers: (none)=Primary  .fc-btn--branded  .fc-btn--secondary  .fc-btn--tertiary
+   States: default · .f focused · .is-disabled (or [disabled]) · .f.is-disabled focused-disabled */
+.fc-btn {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--fc-space-xs);
+  height: 80px; padding: var(--fc-space-demi) var(--fc-space-md); border-radius: var(--fc-radius-circle);
+  border: 0 solid transparent; background: var(--fc-white-o10); color: var(--fc-text);
+  font: 600 28px/1.25 var(--fc-font); letter-spacing: .28px; white-space: nowrap; cursor: pointer;
+  position: relative; transition: background-color .15s, color .15s, border-color .15s;
+}
+.fc-btn--branded { background: var(--fc-brand); }
+.fc-btn--secondary { background: transparent; border: var(--fc-border-lg) solid var(--fc-white-o30); }
+.fc-btn--tertiary { background: transparent; }
+/* focused */
+.fc-btn.f, .fc-btn.focused { background: var(--fc-focus); color: var(--fc-text-inverse); border-color: transparent; }
+.fc-btn--branded.f, .fc-btn--branded.focused { background: var(--fc-brand); color: var(--fc-on-brand); }
+/* disabled */
+.fc-btn.is-disabled, .fc-btn[disabled] { background: var(--fc-white-o10); color: var(--fc-text-disabled); border: 1px solid transparent; cursor: default; }
+.fc-btn--secondary.is-disabled, .fc-btn--secondary[disabled] { background: transparent; border: var(--fc-border-lg) solid var(--fc-white-o10); }
+.fc-btn--tertiary.is-disabled, .fc-btn--tertiary[disabled] { background: transparent; border: 1px solid transparent; }
+/* focused + disabled */
+.fc-btn.f.is-disabled, .fc-btn.focused.is-disabled { background: var(--fc-focus); color: var(--fc-text-inverse-disabled); border: 1px solid transparent; }
+.fc-btn--secondary.f.is-disabled, .fc-btn--tertiary.f.is-disabled { border-color: transparent; }
+.fc-btn--branded.f.is-disabled, .fc-btn--branded.focused.is-disabled { background: var(--fc-brand); color: var(--fc-text-disabled); }
+
+/* ---------- BADGE: STATUS (Figma 35466:155092 · aka Tags) ----------
+   Hierarchy Primary (live red, stroke black-o30) / Secondary (scrim-lighter, stroke white-o15) x Size SM / LG x Variant
+   Label only / Leading icon + label / Trailing icon + label / Icon only. Stroke 2px, gap 4, radius circle.
+   SM: label 18px Bold lh22 ls .54px, icon 18, padding 6/12 (icon side 8). LG: label 20px Bold lh24 ls .2px, icon 20.
+   Icon only: SM 32px high, LG 36x36, padding 4/8, icon 24. */
+.fc-badge {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--fc-space-xxxs);
+  padding: 6px var(--fc-space-xs); border: var(--fc-border-sm) solid var(--fc-black-o30); border-radius: var(--fc-radius-circle);
+  background: var(--fc-live); color: var(--fc-text); font: 700 18px/22px var(--fc-font); letter-spacing: .54px; white-space: nowrap;
+}
+.fc-badge--secondary { background: var(--fc-scrim-lighter); border-color: var(--fc-white-o15); }
+.fc-badge .fc-ico { width: 18px; height: 18px; }
+.fc-badge--lead { padding-left: var(--fc-space-xxs); }
+.fc-badge--trail { padding-right: var(--fc-space-xxs); }
+.fc-badge--lg { font-size: 20px; line-height: 24px; letter-spacing: .2px; }
+.fc-badge--lg .fc-ico { width: 20px; height: 20px; }
+.fc-badge--icon { padding: var(--fc-space-xxxs) var(--fc-space-xxs); height: 32px; }
+.fc-badge--icon .fc-ico { width: 24px; height: 24px; }
+.fc-badge--icon.fc-badge--lg { width: 36px; height: 36px; }
+
+/* ---------- BADGE: NOTIFICATION (Figma 35466:155092 / 39003:11552..11574) ----------
+   Dot, Primary / Secondary x Normal 16px / Large 24px. */
+.fc-dot { display: inline-block; width: 24px; height: 24px; border-radius: 50%; background: var(--fc-live); vertical-align: middle; }
+.fc-dot--normal { width: 16px; height: 16px; }
+.fc-dot--secondary { background: #62aaff; }   /* blue-light: read from the Figma render (DERIVED, asset is an SVG) */
+
+/* ---------- CLAIM (Figma 37233:20741) ----------
+   Style Normal (bg neutral-dark #1d1f2a) / Outlined (bg black-o60, 1px #c8ccdf) / Transparent.
+   48px high, padding 8/16, gap 8, radius circle, label 24px Bold lh30 ls .24px, icon 32 (checkmark; colour code Available/Unavailable/Generic). */
+.fc-claim { box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--fc-space-xxs); height: 48px; padding: var(--fc-space-xxs) 16px;
+  border-radius: var(--fc-radius-circle); background: #1d1f2a; color: var(--fc-text); font: 700 24px/30px var(--fc-font); letter-spacing: .24px; white-space: nowrap; }
+.fc-claim--outlined { background: rgba(0,0,0,.6); border: 1px solid #c8ccdf; }
+.fc-claim--transparent { background: transparent; }
+.fc-claim .fc-ico { width: 32px; height: 32px; }
+
+/* ---------- HINT (Figma 35151:233216) ----------
+   Size Normal 32px high (icon 32, label 24px Semibold lh1.25 ls .24px) / Small 24px high (icon 24, label 20px Bold lh24 ls .2px).
+   Gap 8, optional label before icon. Text color text/normal. */
+.fc-hint { display: inline-flex; align-items: center; gap: var(--fc-space-xxs); height: 32px; border-radius: 50px; color: var(--fc-text); font: 600 24px/1.25 var(--fc-font); letter-spacing: .24px; white-space: nowrap; }
+.fc-hint .fc-ico { width: 32px; height: 32px; }
+.fc-hint--sm { height: 24px; font: 700 20px/24px var(--fc-font); letter-spacing: .2px; }
+.fc-hint--sm .fc-ico { width: 24px; height: 24px; }
+
+/* ---------- PROFILE INDICATOR (Figma 35066:14824) ----------
+   State Collapsed / Expanded / Focused / Selected Expanded x Alignment Left / Right. Avatar 48px round.
+   Padding 16 vertical; collapsed 12 horizontal; expanded left 20/32 (right: 20 left / 32 right when avatar trails: mirrored);
+   gap 16; radius circle; label 28px Semibold lh1.25 ls .28px. Focused bg #fafbff + text inverse. Selected Expanded bg white-o10. */
+.fc-profile { box-sizing: border-box; display: inline-flex; align-items: center; gap: 16px; padding: 16px 12px; border-radius: var(--fc-radius-circle);
+  background: transparent; color: var(--fc-text); font: 600 28px/1.25 var(--fc-font); letter-spacing: .28px; white-space: nowrap; }
+.fc-profile__avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex: none; display: block; }
+.fc-profile__avatar > * { width: 100%; height: 100%; display: block; object-fit: cover; }
+.fc-profile--expanded { padding: 16px 32px 16px 20px; }
+.fc-profile--right { flex-direction: row-reverse; justify-content: flex-end; }
+.fc-profile--right.fc-profile--expanded { padding: 16px 20px 16px 32px; }
+.fc-profile--right.f, .fc-profile--right.focused { padding: 16px; }
+.fc-profile--right.fc-profile--selected { padding: 16px 12px 16px 32px; }
+.fc-profile.f, .fc-profile.focused { background: var(--fc-focus); color: var(--fc-text-inverse); }
+.fc-profile--selected { background: var(--fc-white-o10); }
+
+/* ---------- AD TIMER (Figma 34556:31794) ----------
+   Bar: bg black-o60, radius 8, padding 8, gap 16; label 28px Bold lh34 ls .28px "1 of 3 (0:00 Remaining)";
+   trailing "AD" status badge (secondary, SM, padding 2/8, label 18px Bold lh22 ls .54px). */
+.fc-adtimer { display: inline-flex; align-items: center; justify-content: center; gap: 16px; padding: 8px; border-radius: 8px; background: rgba(0,0,0,.6);
+  color: var(--fc-text); font: 700 28px/34px var(--fc-font); letter-spacing: .28px; white-space: nowrap; }
+.fc-adtimer .fc-badge { padding: 2px 8px; }
+
+/* ---------- PLAYBACK SCRUBBER (Figma 35066:14898 · variants in set 37326) ----------
+   States: Live / Live Startover / Non Live x Focused / Unfocused, Indeterminate progress bar. 1600px wide, column gap 24, items end-aligned.
+   Track 16px high, radius circle, bg white-o30 (indeterminate: white-o15), 2px side padding on live/non-live.
+   Fill: Live (a window of the track, left 41.54% / right 37.88%) gradient #c82c00 -> #ff3a03 (unfocused: same colours at .4 alpha);
+   Live Startover (left 0 / right 46.74%) focused #b22700 -> #ff3a03; Non Live fill #e1e3ef (unfocused white-o30).
+   Remaining-time label: 24px Bold lh30 "-50:32", right aligned. Handle: 4px bar, 16px (default) / 24px (focused, seek start), #fafbff, radius circle,
+   timestamp 24px Bold above it (gap 24). Seeking: thumbnail 370x208 radius 8 + shadow 0 4 50 rgba(0,0,0,.6), FF/RW indicator row (gap 12, speed labels 79px either side).
+   Ad pods: 4px wide; on track 12px high (#7f859f seen, #ffc107 upcoming), on progress bar 16px high #c8ccdf. */
+.fc-scrub { position: relative; display: flex; flex-direction: column; gap: 24px; align-items: flex-end; justify-content: center; width: 1600px; color: var(--fc-text); }
+.fc-scrub__track { position: relative; box-sizing: border-box; width: 100%; height: 16px; padding: 0 2px; border-radius: var(--fc-radius-circle); background: var(--fc-white-o30); display: flex; flex-direction: column; justify-content: center; }
+.fc-scrub--startover .fc-scrub__track, .fc-scrub--indeterminate .fc-scrub__track { padding: 0; overflow: hidden; }
+.fc-scrub--indeterminate .fc-scrub__track { background: var(--fc-white-o15); }
+.fc-scrub__fill { position: absolute; top: 0; height: 16px; left: 41.54%; right: 37.88%; background: linear-gradient(90deg, #c82c00, #ff3a03); }
+.fc-scrub:not(.f) .fc-scrub__fill { background: linear-gradient(90deg, rgba(200,44,0,.4), rgba(255,58,3,.4)); }
+.fc-scrub--startover .fc-scrub__fill { left: 0; right: 46.74%; background: linear-gradient(90deg, #b22700, #ff3a03); }
+.fc-scrub--startover:not(.f) .fc-scrub__fill { background: linear-gradient(90deg, rgba(200,44,0,.4), rgba(255,58,3,.4)); }
+.fc-scrub--vod .fc-scrub__fill { left: 0; right: 46.74%; background: #e1e3ef; }
+.fc-scrub--vod:not(.f) .fc-scrub__fill { background: var(--fc-white-o30); }
+.fc-scrub__time { font: 700 24px/30px var(--fc-font); letter-spacing: .24px; white-space: nowrap; }
+.fc-scrub--indeterminate .fc-scrub__time { opacity: 0; }
+.fc-scrub__pods { display: flex; align-items: center; justify-content: space-between; height: 12px; width: 100%; padding: 0 94px; box-sizing: border-box; }
+.fc-scrub__pods i { display: block; width: 4px; height: 100%; background: #7f859f; }
+.fc-scrub__pods i.is-next { background: #ffc107; }
+.fc-handle { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 24px; color: var(--fc-text); font: 700 24px/30px var(--fc-font); letter-spacing: .24px; }
+.fc-handle__bar { width: 4px; height: 16px; border-radius: var(--fc-radius-circle); background: var(--fc-focus); }
+.fc-handle.f .fc-handle__bar, .fc-handle--seek .fc-handle__bar { height: 24px; }
+.fc-handle__thumb { width: 370px; height: 208px; border-radius: 8px; overflow: hidden; background: #1b1e2b center/cover; box-shadow: 0 4px 50px rgba(0,0,0,.6); }
+.fc-handle__ff { display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; }
+.fc-handle__speed { position: absolute; top: 0; display: flex; align-items: center; gap: 4px; }
+.fc-handle__speed--rw { right: 79px; } .fc-handle__speed--ff { left: 79px; }
+.fc-handle__speed .fc-ico { width: 32px; height: 32px; }
+.fc-pod { display: inline-block; width: 4px; height: 16px; background: #c8ccdf; }
+.fc-pod--track { background: #ffc107; }
+
+/* ---------- DIALOG (Figma 35151:232241 · components 37054:19611 Default, 39600:11533 QR Connect) ----------
+   Full screen 1920x1080. Scrim rgba(0,0,0,.85) (bg/scrim/overlay/darker); content column centred, width 1056, gap 48:
+   icon 128 · title 56px Semibold lh1.25 centred (2 lines max) · body 28px Regular lh1.25 ls .28px #c8ccdf (3 lines max) · actions column (512 wide, gap 32).
+   Footnote 24px Bold lh30, centred, 72px from the bottom. Buttons use .fc-btn (first focused/white, second default). Third button bg rgba(200,204,223,.15).
+   QR Connect: bg #080a13, content 1213 wide gap 48, QR 276, badge "ONLY ON FUBO" (bg black-o40, 2px #ff3a03), "Synced with" row. */
+.fc-dialog { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--fc-bg); color: var(--fc-text); font-family: var(--fc-font); }
+.fc-dialog__scrim { position: absolute; inset: 0; background: rgba(0,0,0,.85); }
+.fc-dialog__content { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1056px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px; text-align: center; }
+.fc-dialog__icon { width: 128px; height: 128px; display: block; }
+.fc-dialog__title { margin: 0; width: 100%; font: 600 56px/1.25 var(--fc-font); }
+.fc-dialog__body { margin: 0; width: 100%; font: 400 28px/1.25 var(--fc-font); letter-spacing: .28px; color: #c8ccdf; }
+.fc-dialog__actions { display: flex; flex-direction: column; align-items: center; gap: 32px; width: 512px; }
+.fc-dialog__actions .fc-btn { width: 100%; }
+.fc-btn--tint { background: rgba(200,204,223,.15); }
+.fc-dialog__foot { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); width: 1056px; text-align: center; font: 700 24px/30px var(--fc-font); letter-spacing: .24px; }
+.fc-dialog--qr .fc-dialog__content { width: 1213px; }
+.fc-dialog--qr .fc-dialog__icon { width: 276px; height: 276px; }
+.fc-dialog__synced { display: flex; align-items: center; gap: 12px; font: 400 28px/1.25 var(--fc-font); letter-spacing: .28px; }
+.fc-dialog__synced img, .fc-dialog__synced svg { width: 48px; height: 48px; }
+.fc-badge--only { background: rgba(0,0,0,.4); border-color: #ff3a03; }
+
+/* ---------- MENU (Figma 35149:27771 · component 35149:27773) ----------
+   Right-hand panel over a 1920x1080 scrim (rgba(16,18,26,.7) at .6 opacity): panel left 1248, 672 wide, full height, bg neutral-darker #161822,
+   padding 56/60, gap 24, items right-aligned. Top: Hint (Small, icon + "Hint"). Options column gap 16 (action items: gap 32 under the title):
+   title label 24px Bold lh30; Select Item = 80px high, 552 wide, padding 24/32, radius 8, icon 32 + label 28px Semibold lh1.25 ls .28px, gap 12;
+   list gap 8. Action Item = 78px high, 552 wide, padding 24/16, radius 8, icon 32, label 28px Semibold, gap 8; focused = bg #fafbff, text #06070a;
+   minimised action items are 78x78 (bg white-o10, icon 40, gap 16). Footer 24px Regular lh1.25 ls .24px, colour #a2a7c0, centred, up to 3 lines.
+   Divider (select item + action item): 2px #9398b3, padding 24/16. Step by step: title Heading-XL 56px (-.56px), steps 552 wide gap 32:
+   eyebrow 28px Semibold #c8ccdf, text 24px Regular ls .24px, optional 222px image radius 12, divider 1px #414455. */
+.fc-menu { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--fc-text); font-family: var(--fc-font); }
+.fc-menu__scrim { position: absolute; inset: 0; background: rgba(16,18,26,.7); opacity: .6; }
+.fc-menu__panel { position: absolute; left: 1248px; top: 0; box-sizing: border-box; width: 672px; height: 1080px; padding: 56px 60px; background: var(--fc-neutral-darker); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.fc-menu__main { flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.fc-menu__options { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; overflow: hidden; width: 100%; }
+.fc-menu__label { margin: 0; font: 700 24px/30px var(--fc-font); letter-spacing: .24px; }
+.fc-menu__list { display: flex; flex-direction: column; gap: 8px; width: 552px; }
+.fc-menu__list--actions { gap: 12px; }
+.fc-menu__item { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 552px; height: 80px; padding: 24px 32px; border-radius: 8px; background: transparent; font: 600 28px/1.25 var(--fc-font); letter-spacing: .28px; color: var(--fc-text); }
+.fc-menu__item .fc-ico { width: 32px; height: 32px; }
+.fc-menu__item.f, .fc-menu__item.focused { background: var(--fc-focus); color: var(--fc-text-inverse); }
+.fc-action-item { box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 552px; height: 78px; padding: 24px 16px; border-radius: 8px; background: transparent; font: 600 28px/1.25 var(--fc-font); letter-spacing: .28px; color: var(--fc-text); }
+.fc-action-item .fc-ico { width: 32px; height: 32px; }
+.fc-action-item.f, .fc-action-item.focused { background: #fafbff; color: #06070a; }
+.fc-action-item--min { width: 78px; padding: 24px 16px; justify-content: center; background: var(--fc-white-o10); }
+.fc-action-item--min .fc-ico { width: 40px; height: 40px; }
+.fc-action-row { display: flex; gap: 16px; width: 552px; }
+.fc-action-row .fc-action-item:first-child { flex: 1 1 0; }
+.fc-menu__foot { width: 100%; text-align: center; font: 400 24px/1.25 var(--fc-font); letter-spacing: .24px; color: #a2a7c0; }
+.fc-menu__divider { box-sizing: border-box; width: 552px; padding: 24px 16px; }
+.fc-menu__divider::before { content: ""; display: block; height: 2px; border-radius: 2px; background: #9398b3; }
+.fc-step { display: flex; flex-direction: column; gap: 32px; width: 552px; }
+.fc-step__row { display: flex; gap: 32px; align-items: flex-start; }
+.fc-step__chunk { flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.fc-step__eyebrow { font: 600 28px/1.25 var(--fc-font); letter-spacing: .28px; color: #c8ccdf; }
+.fc-step__text { margin: 0; font: 400 24px/1.25 var(--fc-font); letter-spacing: .24px; color: var(--fc-text); }
+.fc-step__img { width: 222px; height: 222px; border-radius: 12px; object-fit: cover; flex: none; }
+.fc-step__divider { height: 1px; background: #414455; width: 100%; }
+
+/* ---------- METADATA STACK (Figma 35066:12438 · library component 35066:12454) ----------
+   552px wide column, gap 16: channel logo (64x40) · title (Heading-XL 56px Semibold lh1.25 ls -.56px, 2 lines max; Large = 72px lh1 ls -.72px)
+   · subtitle row (Medium 32px lh1.25) · optional series line (24px Bold lh30) · description (Body-M 28px Regular lh1.25 ls .28px, text/subtle #c8ccdf, 70px / 2 lines)
+   · tags + date row (gap 12: status badges LG + date 24px Bold lh30). Focus: bg white-o15 inset -8/-16/-24/-16, radius 16. */
+.fc-meta { position: relative; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; width: 552px; color: var(--fc-text); }
+.fc-meta__logo { height: 40px; width: 64px; display: flex; align-items: flex-start; }
+.fc-meta__logo img { width: 100%; height: auto; display: block; }
+.fc-meta__stack { position: relative; display: flex; flex-direction: column; gap: 16px; width: 100%; border-radius: 16px; }
+.fc-meta.f .fc-meta__stack::before, .fc-meta.focused .fc-meta__stack::before { content: ""; position: absolute; inset: -8px -16px -24px -16px; border-radius: 16px; background: var(--fc-white-o15); z-index: -1; }
+.fc-meta__title { margin: 0; font: 600 56px/1.25 var(--fc-font); letter-spacing: -.56px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.fc-meta--lg .fc-meta__title { font-size: 72px; line-height: 1; letter-spacing: -.72px; }
+.fc-meta__sub { display: flex; align-items: center; gap: 8px; font: 500 32px/1.25 var(--fc-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-meta__sub--sm { font-weight: 400; font-size: 28px; letter-spacing: .28px; }
+.fc-meta__series { font: 700 24px/30px var(--fc-font); letter-spacing: .24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-meta__desc { margin: 0; height: 70px; overflow: hidden; font: 400 28px/1.25 var(--fc-font); letter-spacing: .28px; color: #c8ccdf; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.fc-meta__tags { display: flex; align-items: center; gap: 12px; width: 100%; }
+.fc-meta__date { font: 700 24px/30px var(--fc-font); letter-spacing: .24px; white-space: nowrap; }
+
+/* ---------- PROGRESS BAR (Figma 35150:225369) ----------
+   Type Standard / Live playback / Non-live playback x Size Small 6px / Large 12px x Background On light / On dark.
+   Track: black-o30 (on light) · white-o15 (on dark). Fill: live = #e03100, standard & non-live = #fafbff. Radius circle. */
+.fc-progress { position: relative; box-sizing: border-box; height: 6px; border-radius: var(--fc-radius-circle); overflow: hidden; background: var(--fc-black-o30); }
+.fc-progress--lg { height: 12px; }
+.fc-progress--on-dark { background: var(--fc-white-o15); }
+.fc-progress > i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 37%); background: var(--fc-text); border-top: 2px solid transparent; }
+.fc-progress--live > i { background: var(--fc-live); }
+
+/* ===== Tile, square 172 (Figma 34553:5276 Normal, 34553:5296 Focused) ===== */
+.fc-tile{position:relative;display:flex;flex-direction:column;gap:var(--fc-space-demi,24px);width:172px;border-radius:16px;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-tile__thumb{position:relative;width:172px;height:172px;box-sizing:border-box;overflow:hidden;background:var(--fc-neutral-darker);border:2px solid var(--fc-white-o15);border-radius:16px}
+.fc-tile__logo{position:absolute;inset:calc(25% - 1px) calc(10% - 1.6px);display:flex;align-items:center;justify-content:center}
+.fc-tile__logo>img,.fc-tile__logo>svg{width:100%;height:100%;object-fit:contain}
+.fc-tile__badge{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:16px;background:var(--fc-white-o15);display:flex;align-items:center;justify-content:center}
+.fc-tile__badge .fc-ico{width:24px;height:24px}
+.fc-tile__footer{height:70px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:28px;line-height:1.25;letter-spacing:.28px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fc-tile__more{position:absolute;top:0;left:0;width:172px;height:172px;border-radius:16px;background:var(--fc-neutral-darker);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:32px;line-height:1.25;letter-spacing:.32px;text-align:center}
+/* focus: 6px ring with 6px gap, outside the 172 box (Figma "Focus border + gap" 184x184, radius 22) */
+.fc-tile.f::after,.fc-tile:focus-visible::after{content:"";position:absolute;left:-6px;top:-6px;width:184px;height:184px;box-sizing:border-box;border:6px solid var(--fc-focus);border-radius:22px;pointer-events:none}
+
+/* ===== Picker wheel (Figma 38055:22901 Normal, 38055:22904 Focused) ===== */
+.fc-picker{display:flex;gap:16px;height:96px;font-family:var(--fc-font)}
+.fc-picker__wheel{height:96px;box-sizing:border-box;padding:24px 32px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--fc-neutral-darker);color:var(--fc-text);font-weight:400;font-size:32px;line-height:1.25;white-space:nowrap}
+/* focused state: values not read yet, see SPEC.md Unknowns */
+
+/* ===== Playback Indicator (Figma 36909:19491) ===== */
+.fc-pbi{display:inline-flex;align-items:center;gap:8px;padding:16px;box-sizing:border-box;border:1px solid rgba(255,255,255,.4);border-radius:16px;background:rgba(0,0,0,.85);box-shadow:0 10px 20px rgba(0,0,0,.5);font-family:var(--fc-font);font-weight:600;font-size:28px;line-height:1.25;letter-spacing:.28px;color:var(--fc-text);white-space:nowrap}
+.fc-pbi .fc-ico{width:32px;height:32px}
+
+/* ===== Tile, circle 172 (Figma 38707:13432 Normal; Focused 38707:13437 pending) ===== */
+.fc-tile--circle{align-items:center;border-radius:0}
+.fc-tile--circle .fc-tile__thumb{border-radius:500px}
+.fc-tile--circle .fc-tile__logo{inset:41px;display:block}
+.fc-tile--circle.f::after{border-radius:500px}
+
+/* ===== Picker focused (Figma 38055:22904): 6px focus border, arrows 24px above/below ===== */
+.fc-picker.f{gap:24px;align-items:center;position:relative}
+.fc-picker.f .fc-picker__wheel{border:6px solid var(--fc-focus)}
+.fc-picker__arrows{position:absolute;left:50%;top:50%;width:24px;height:184px;transform:translate(-50%,-50%);pointer-events:none}
+.fc-picker__arrows .fc-ico{position:absolute;left:0;width:24px;height:24px}
+.fc-picker__arrows .fc-ico:first-child{top:20px}
+.fc-picker__arrows .fc-ico:last-child{top:140px}
+
+/* ===== Ad Banner 1600x221, radius 16, full-bleed image (Figma 36657:21422; Focused 36657:21423 pending) ===== */
+.fc-adbanner{position:relative;width:1600px;height:221px;border-radius:16px;overflow:hidden;background:var(--fc-neutral-darker)}
+.fc-adbanner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ===== About Field (Figma 35150:222385) ===== */
+.fc-about{box-sizing:border-box;width:376px;padding-left:24px;border-left:3px solid #414455;font-family:var(--fc-font)}
+.fc-about__label{font-weight:600;font-size:32px;line-height:1.25;letter-spacing:.32px;color:var(--fc-text)}
+.fc-about__value{margin-top:8px;font-weight:400;font-size:28px;line-height:1.25;letter-spacing:.28px;color:#c8ccdf}
+
+/* ===== Ribbon filter chip (Figma 35149:13493 Normal, 13489 Selected, 13486 Focused, 13482 Focused-Selected) =====
+   Figma strokes are inside the 64px box, so the ring is an inset shadow and never changes layout. */
+.fc-chip{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:64px;padding:16px 32px;border:0;border-radius:var(--fc-radius-circle);background:rgba(0,0,0,.15);box-shadow:inset 0 0 0 4px var(--fc-white-o10);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);font-family:var(--fc-font);font-weight:600;font-size:28px;line-height:1.25;letter-spacing:.28px;color:#c8ccdf;white-space:nowrap;cursor:pointer}
+.fc-chip .fc-ico{width:32px;height:32px}
+.fc-chip.is-selected{background:var(--fc-white-o15);box-shadow:inset 0 0 0 4px var(--fc-white-o30);color:var(--fc-text)}
+.fc-chip.f,.fc-chip:focus-visible{outline:0;background:var(--fc-focus);box-shadow:none;color:var(--fc-text-inverse);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ===== Notification toast / hint container (Figma 37246:20867 Toast, 37246:20876 Hint Container) ===== */
+.fc-toast{box-sizing:border-box;width:600px;max-width:600px;display:flex;flex-direction:column;align-items:center;overflow:hidden;position:relative;background:rgba(0,0,0,.98);border:2px solid #e1e3ef;border-radius:24px;box-shadow:0 48px 96px rgba(0,0,0,.33);font-family:var(--fc-font);color:var(--fc-text)}
+.fc-toast--hint{width:auto;max-width:none}
+.fc-toast__info{display:flex;align-items:center;width:100%;padding:16px;box-sizing:border-box}
+.fc-toast--hint .fc-toast__info{width:auto}
+.fc-toast__img{padding:4px;flex:none}
+.fc-toast__img>img{display:block;width:112px;height:64px;object-fit:cover;border-radius:4px}
+.fc-toast__img--icon{padding:0 8px}.fc-toast__img--icon .fc-ico{width:48px;height:48px}
+.fc-toast__text{flex:1 0 0;min-width:1px;padding:4px 16px;display:flex;flex-direction:column;gap:8px;font-size:24px;line-height:1.25;letter-spacing:.24px}
+.fc-toast__primary{font-weight:600}
+.fc-toast__secondary{font-weight:400;color:#c8ccdf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-toast__hintwrap{position:relative;width:100%;box-sizing:border-box;padding:8px 0 12px;display:flex;justify-content:center;background:var(--fc-white-o15)}
+.fc-toast__hint{display:flex;align-items:center;gap:8px;height:24px;font-weight:700;font-size:20px;line-height:24px;letter-spacing:.2px}
+.fc-toast__hint .fc-ico{width:24px;height:24px}
+.fc-toast--hint .fc-toast__hint{height:32px;font-weight:600;font-size:24px;line-height:1.25;letter-spacing:.24px}
+.fc-toast--hint .fc-toast__hint .fc-ico{width:32px;height:32px}
+.fc-toast__press{position:absolute;left:0;bottom:2px;height:4px;width:227px;background:var(--fc-focus)}
+
+/* ===== Offer Item (Figma 38177:26286 with container, 38177:26292 without) ===== */
+.fc-offer{box-sizing:border-box;width:552px;display:flex;flex-direction:column;gap:32px;border-radius:8px;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-offer--box{padding:32px;background:#242733}
+.fc-offer__info{display:flex;align-items:center;gap:24px;width:100%}
+.fc-offer__img{flex:none;width:125px;height:83px;display:flex;align-items:center}
+.fc-offer__img>img,.fc-offer__img>svg{width:125px;height:44px;object-fit:contain}
+.fc-offer__text{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:8px;line-height:1.25;text-align:right;align-items:flex-end}
+.fc-offer--left .fc-offer__text{text-align:left;align-items:flex-start}
+.fc-offer--center .fc-offer__text{text-align:center;align-items:center}
+.fc-offer__title{font-weight:600;font-size:36px}
+.fc-offer__sub{font-weight:400;font-size:24px;letter-spacing:.24px}
+.fc-offer__actions{display:flex;flex-direction:column;gap:16px;width:100%}
+.fc-offer__actions .fc-btn{width:100%}
+.fc-offer__legal{margin:0;text-align:center;font-weight:400;font-size:18px;line-height:22px;letter-spacing:.54px;color:#a2a7c0}
+
+/* ===== Stacked card / list card 920x212 (Figma 37233:21059, "Stacked Cards") ===== */
+.fc-stack{box-sizing:border-box;width:920px;padding:6px;border-radius:24px;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-stack__wrap{display:flex;gap:24px;padding:16px;border-radius:24px;background:var(--fc-neutral-darker)}
+.fc-stack__thumb{position:relative;flex:none;width:320px;height:180px;border-radius:16px;overflow:hidden}
+.fc-stack__thumb>img{width:100%;height:100%;object-fit:cover;display:block}
+.fc-stack__scrim{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,7,10,.8) .9%,rgba(6,7,10,0) 52.5%)}
+.fc-stack__bar{position:absolute;left:16px;right:16px;bottom:16px;height:6px;border-radius:500px;background:#414455;overflow:hidden}
+.fc-stack__bar>i{display:block;height:100%;background:var(--fc-live)}
+.fc-stack__body{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:8px;line-height:1.25}
+.fc-stack__primary{font-weight:600;font-size:28px;letter-spacing:.28px;max-height:70px;overflow:hidden}
+.fc-stack__meta{font-weight:400;font-size:24px;letter-spacing:.24px;color:#a2a7c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* focused: ring colour assumed var(--fc-focus), thickness = the 6px padding (Figma frame "Focus Ring") */
+.fc-stack.f{box-shadow:inset 0 0 0 6px var(--fc-focus)}
+
+/* ===== Player Metadata Stack (Figma 35066:14994) ===== */
+.fc-pmeta{position:relative;display:flex;flex-direction:column;gap:16px;width:268px;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-pmeta__row{display:flex;align-items:center;gap:16px}
+.fc-pmeta__logo{height:40px;width:auto}
+.fc-pmeta__stack{position:relative;display:flex;flex-direction:column;gap:16px}
+.fc-pmeta__title{font-weight:600;font-size:44px;line-height:1.25;white-space:nowrap}
+.fc-pmeta__sub{font-weight:400;font-size:28px;line-height:1.25;letter-spacing:.28px;color:#c8ccdf;white-space:nowrap}
+.fc-pmeta.f .fc-pmeta__stack::before{content:"";position:absolute;inset:-8px -16px;border-radius:16px;background:var(--fc-white-o15);z-index:-1}
+
+/* ===== DVR Status Widget 376 wide (Figma 35150:214017) ===== */
+.fc-dvr{box-sizing:border-box;width:376px;padding:0 16px;display:flex;flex-direction:column;gap:48px;border-radius:12px;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-dvr__info,.fc-dvr__text{display:flex;flex-direction:column;gap:16px}
+.fc-dvr__eyebrow{font-weight:700;font-size:20px;line-height:24px;letter-spacing:.2px;color:#a2a7c0;height:22px}
+.fc-dvr__title{font-weight:600;font-size:36px;line-height:1.25;height:44px;display:flex;align-items:center}
+.fc-dvr__sub{font-weight:400;font-size:20px;line-height:24px;letter-spacing:.2px;color:#fafbff}
+.fc-dvr__warn{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:20px;line-height:1.25;letter-spacing:.2px;color:#ffd332}
+.fc-dvr__warn .fc-ico{width:24px;height:24px;flex:none}
+.fc-btn--ghost{background:var(--fc-white-o10)}  /* DVR widget button: white-o10 fill, no stroke */
+
+/* ===== Hero (Figma 35064:12750, 1760x912 content over a 1920x1080 image) =====
+   Title 72px/1 ls -.72px; subtitle 28px; description 28px #c8ccdf, 2 lines (70px); metadata column 926px wide, 16px left pad;
+   48px gap between metadata and the carousel; content bottom-aligned with 96px top pad. */
+.fc-hero{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-hero__bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.fc-hero__fade-l{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,19,.9) 0%,rgba(8,10,19,0) 70%)} /* ASSUMED: fade assets are SVG, stops not read */
+.fc-hero__fade-b{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,10,19,1) 0%,rgba(8,10,19,0) 55%)}   /* ASSUMED */
+.fc-hero__content{position:absolute;left:0;top:0;width:1760px;height:912px;box-sizing:border-box;padding-top:96px;display:flex;flex-direction:column;justify-content:flex-end;gap:48px}
+.fc-hero__meta{width:926px;box-sizing:border-box;padding-left:16px;display:flex;flex-direction:column;gap:16px}
+.fc-hero__title{margin:0;font-weight:600;font-size:72px;line-height:1;letter-spacing:-.72px;overflow:hidden}
+.fc-hero__subtitle{font-weight:400;font-size:28px;line-height:1.25;letter-spacing:.28px;height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-hero__desc{margin:0;height:70px;overflow:hidden;font-weight:400;font-size:28px;line-height:1.25;letter-spacing:.28px;color:#c8ccdf}
+
+/* ===== Matchup card (sports Row Card 376x212, radius 24; Figma 34558:5221 inside Hero) =====
+   Background: #242733 + two team-colour radial gradients bottom-left / bottom-right (set --team-a/--team-b). */
+.fc-match{position:relative;box-sizing:border-box;width:376px;height:212px;border-radius:24px;overflow:hidden;border:2px solid var(--fc-white-o15);background:#242733;font-family:var(--fc-font)}
+.fc-match__bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 0% 100%,var(--team-a,#0c2340),transparent),radial-gradient(60% 70% at 100% 100%,var(--team-b,#003831),transparent)} /* gradient geometry DERIVED from the matrix, approximate */
+.fc-match__tag{position:absolute;left:16px;top:16px}
+.fc-match__lockup{position:absolute;left:50%;top:calc(50% - 7px);transform:translate(-50%,-50%);width:344px;display:flex;justify-content:center;gap:96px}
+.fc-match__lockup>*{width:82px;height:82px;object-fit:contain}
+.fc-match__score{position:absolute;left:16px;right:16px;bottom:16px;box-sizing:border-box;padding:8px 32px;border-radius:16px;background:var(--fc-scrim-lighter);display:flex;justify-content:center}
+.fc-match__score-in{width:280px;display:flex;align-items:center;justify-content:center;gap:24px;font-family:"Barlow Condensed",var(--fc-font);font-weight:600;font-size:24px;line-height:1.25;letter-spacing:.24px;color:#fff}
+.fc-match__clock{width:104px;display:flex;justify-content:center;gap:24px;font-family:var(--fc-font);font-weight:700;font-size:18px;line-height:22px;letter-spacing:.54px}
+.fc-match__bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--fc-black-o30)}
+.fc-match__bar>i{display:block;height:100%;background:var(--fc-live)}
+
+/* ===== Icon Button 64 (Figma 34555:34445 Primary Normal, 34555:34449 Primary Focus; Branded/Secondary/Tertiary share the 64px box) ===== */
+.fc-ibtn{position:relative;box-sizing:border-box;width:64px;height:64px;padding:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--fc-radius-circle);background:var(--fc-white-o15);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:var(--fc-text);cursor:pointer}
+.fc-ibtn .fc-ico{width:32px;height:32px}
+.fc-ibtn--branded{background:var(--fc-brand);color:var(--fc-on-brand);-webkit-backdrop-filter:none;backdrop-filter:none}  /* ASSUMED from the Branded button; icon-button Branded fill not read */
+.fc-ibtn--secondary{background:transparent;box-shadow:inset 0 0 0 4px var(--fc-white-o30)}  /* ASSUMED from the Secondary button */
+.fc-ibtn--tertiary{background:var(--fc-white-o10)}  /* ASSUMED */
+.fc-ibtn.f,.fc-ibtn:focus-visible{outline:0;background:var(--fc-focus);color:var(--fc-text-inverse);box-shadow:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.fc-ibtn--branded.f{background:var(--fc-brand);color:var(--fc-on-brand)}  /* ASSUMED: stays red like the full-size Branded button */
+.fc-ibtn.is-disabled,.fc-ibtn[disabled]{opacity:.3;pointer-events:none}  /* ASSUMED: disabled variants 34555:34455 etc. not read */
+/* tooltip shown on focus: 8px pointer, label box 12px padding radius 4, 24px Semibold, sits 72px above the button's bottom edge */
+.fc-ibtn__tip{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.fc-ibtn__tip>span{padding:12px;border-radius:4px;background:var(--fc-focus);color:var(--fc-text-inverse);font-family:var(--fc-font);font-weight:600;font-size:24px;line-height:1.25;letter-spacing:.24px;white-space:nowrap}
+.fc-ibtn__tip::after{content:"";width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--fc-focus)}
+.fc-ibtn:not(.f):not(:focus-visible) .fc-ibtn__tip{display:none}
+
+/* ===== EPG program cell, 144 high (Figma 34829:145783 Live/Normal 30 min, 34829:145874 Focus) =====
+   Width scales with duration: 30 min = 376, 60 = 752, 90 = 1130 (about 12.53px per minute), Short = 114. Set --w inline. */
+.fc-epg-prog{position:relative;box-sizing:border-box;width:var(--w,376px);height:144px;overflow:hidden;border-radius:8px;background:#1d1f2a;padding:24px 32px;display:flex;flex-direction:column;gap:16px;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-epg-prog__title{height:44px;display:flex;align-items:center;font-weight:600;font-size:32px;line-height:1.25;letter-spacing:.32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-epg-prog__sub{height:28px;font-weight:400;font-size:20px;line-height:24px;letter-spacing:.2px;color:#c8ccdf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-epg-prog__tags{display:flex;gap:4px;align-items:center}
+.fc-epg-prog.is-scrim::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#1d1f2a 0%,rgba(29,31,42,0) 51.7%);pointer-events:none}
+.fc-epg-prog.f{overflow:visible;box-shadow:0 0 0 6px #fafbff}  /* Focus: 6px ring drawn outside the 376x144 body (Figma "Focus" 376x144 at -6,-6) */
+/* disabled and loading states (34829:145790 / 145796) not read */
+
+/* ===== EPG channel thumbnail 256x144 radius 8 (Figma 34829:145773 On Air) ===== */
+.fc-epg-chan{width:256px;height:144px;border-radius:8px;overflow:hidden;background:#1d1f2a}
+.fc-epg-chan>img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== Row Card 16:9 SM, 376x212 thumb (Figma 34775:10826 Normal, 34775:10844 Focused; MD 512x368 / LG 784x538 share the structure, sizes not re-read) =====
+   Outer 6px transparent border reserves the focus ring. Focus ring: 6px #fafbff, radius 30, 6px inner padding around the thumb. */
+.fc-card{box-sizing:border-box;width:388px;padding:6px;display:flex;flex-direction:column;gap:16px;border-radius:16px;font-family:var(--fc-font);color:var(--fc-text)}
+.fc-card__ring{box-sizing:border-box;align-self:center;padding:0;border-radius:30px;border:0}
+.fc-card__thumb{position:relative;box-sizing:border-box;width:376px;height:212px;overflow:hidden;border-radius:24px;background:#242733;border:2px solid var(--fc-white-o15)}
+.fc-card__thumb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc-card__foot{box-sizing:border-box;padding:0 6px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.fc-card__title{height:32px;display:flex;align-items:center;font-weight:600;font-size:28px;line-height:1.25;letter-spacing:.28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-card__sub{height:24px;display:flex;align-items:center;font-weight:400;font-size:18px;line-height:1.25;letter-spacing:.54px;color:#a2a7c0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-card__bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--fc-black-o30)}
+.fc-card__bar>i{display:block;height:100%;background:var(--fc-live)}
+.fc-card.f .fc-card__ring{position:relative}
+.fc-card.f .fc-card__ring::after{content:"";position:absolute;inset:-12px;border:6px solid var(--fc-focus);border-radius:30px;pointer-events:none}  /* ring floats outside: layout does not shift on focus */
+.fc-card.f .fc-card__foot{gap:16px}
+.fc-card .fc-match{width:100%;height:100%;border:0;border-radius:0}
+
+/* ===== Navigation chip group (Figma 35149:13810; chip 35149:13497 Normal, 35149:13499 Focused) =====
+   Taller than the filter chip: 80px, radius 16, padding 24/32, gap 12, 4px white-o10 stroke; group gap 24. */
+.fc-navchip{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:80px;padding:24px 32px;border:0;border-radius:16px;background:rgba(0,0,0,.15);box-shadow:inset 0 0 0 4px var(--fc-white-o10);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);font-family:var(--fc-font);font-weight:600;font-size:28px;line-height:1.25;letter-spacing:.28px;color:var(--fc-text);white-space:nowrap;cursor:pointer}
+.fc-navchip .fc-ico{width:32px;height:32px}
+.fc-navchip.f,.fc-navchip:focus-visible{outline:0;background:var(--fc-focus);box-shadow:none;color:var(--fc-text-inverse);-webkit-backdrop-filter:none;backdrop-filter:none}
+.fc-chipgroup{display:flex;gap:24px;align-items:flex-start}
+.fc-chipgroup--v{flex-direction:column}  /* vertical filter group 35149:13798 gap not read */

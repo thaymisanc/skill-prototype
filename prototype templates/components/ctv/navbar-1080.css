@@ -1,0 +1,50 @@
+/* Navbar sizing override for the 1920x1080 stage — matches components/navbar Figma exports (locked navbar.css/.html/.js untouched) */
+.ctv-navbar{width:136px;padding:72px 0 40px}
+.ctv-navbar.expanded{width:1920px;align-items:flex-start;padding:72px 0 40px 72px}
+.ctv-navbar.expanded::after{background:rgba(0,0,0,.94);backdrop-filter:none}
+.ctv-nav-profile{width:48px;height:48px;margin-bottom:0;outline-width:4px;outline-offset:4px;background:linear-gradient(135deg,#ffb36b 0%,#e2495f 55%,#b8347a 100%)}
+.ctv-nav-profile-avatar{width:48px;height:48px;background:linear-gradient(135deg,#ffb36b 0%,#e2495f 55%,#b8347a 100%)}
+.ctv-navbar.expanded .ctv-nav-profile{padding:0;margin-left:20px;gap:20px;background:none;width:auto;height:auto;border-radius:100px}
+.ctv-navbar.expanded .ctv-nav-profile.focused{background:rgba(255,255,255,.12);padding:12px 32px 12px 12px;margin-left:8px}
+.ctv-nav-profile-name{font-size:30px;font-weight:600}
+.ctv-nav-items{margin-top:165px;gap:8px}
+.ctv-nav-item{width:72px;height:72px;padding:0;justify-content:center;gap:0;border-radius:50%;outline-width:4px;outline-offset:3px;color:rgba(200,204,223,.7)}
+.ctv-nav-item .icon-outline,.ctv-nav-item .icon-filled{width:36px;height:36px}
+.ctv-nav-item.active{background:rgba(255,255,255,.1);color:#fafbff}
+.ctv-nav-item.active:not(.focused){background:rgba(255,255,255,.1)}
+.ctv-nav-item.focused,.ctv-nav-item.active.focused{background:rgba(255,255,255,.18)}
+.ctv-navbar.expanded .ctv-nav-item{width:auto;min-width:72px;padding:0 36px 0 18px;justify-content:flex-start;gap:20px;border-radius:100px}
+.ctv-nav-item-label{font-size:30px;font-weight:600;letter-spacing:0}
+.ctv-nav-item.active .ctv-nav-item-label{font-weight:700}
+.ctv-navbar.expanded .ctv-nav-items{align-items:flex-start;margin-left:0}
+.ctv-nav-logo svg{width:96px}
+.ctv-navbar.expanded .ctv-nav-logo{position:absolute;right:120px;bottom:90px;opacity:1}
+.ctv-nav-flyout{left:480px;top:0;width:480px;padding:72px 24px 40px;background:none;backdrop-filter:none;border-left:0;gap:16px}
+.ctv-flyout-item{font-size:28px;font-weight:600;padding:14px 24px;gap:20px}
+.ctv-flyout-avatar{width:50px;height:50px}
+.ctv-flyout-item.focused{background:#fafbff;color:#080A13}
+.ctv-flyout-item svg{width:28px;height:28px}
+.ctv-flyout-version{font-size:22px}
+/* ---- Figma-export parity (CTV - Navbar Expanded / Flyout) ---- */
+.ctv-navbar.expanded::after{background:rgba(0,0,0,.985)}
+.ctv-nav-flyout{bottom:0;padding-bottom:90px;gap:0}
+.ctv-flyout-item{min-height:80px}
+.ctv-flyout-item[data-flyout="0"],.ctv-flyout-item[data-flyout="1"],.ctv-flyout-item[data-flyout="2"]{min-height:96px;width:fit-content;padding-right:44px}
+.ctv-flyout-item svg{display:none}
+.ctv-flyout-item[data-flyout="3"] span,.ctv-flyout-item[data-flyout="4"] span,.ctv-flyout-item[data-flyout="5"] span,.ctv-flyout-item[data-flyout="6"] span{color:#c8ccdf}
+.ctv-flyout-divider{background:rgba(255,255,255,.14);margin:12px 0 16px}
+.ctv-flyout-version{padding:18px 24px 0;color:#a3a8bf}
+.ctv-flyout-item.focused{width:fit-content}
+.ctv-flyout-item,.ctv-flyout-divider,.ctv-flyout-version{flex:none}
+.ctv-flyout-divider{height:2px}
+.ctv-flyout-item.focused{outline:0}
+.ctv-nav-flyout{height:1080px}
+.ctv-navbar.expanded .ctv-nav-profile.focused,.ctv-navbar.expanded .ctv-nav-profile{outline:0}
+/* content stays faintly visible behind the expanded bar (per reference); focused item = white pill */
+.ctv-navbar.expanded::after{background:rgba(10,12,20,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ctv-navbar.expanded .ctv-nav-item.focused,.ctv-navbar.expanded .ctv-nav-item.active.focused{background:#fafbff;color:#080A13;outline:0}
+.ctv-navbar.expanded .ctv-nav-item.focused .ctv-nav-item-label{color:#080A13}
+/* no width/reflow animation: the bar snaps open, only the scrim fades (the width tween made labels slide over page content) */
+.ctv-navbar{transition:none}
+.ctv-navbar::after{transition:background .2s ease}
+.ctv-nav-item,.ctv-nav-profile{transition:background .15s ease,color .15s ease}

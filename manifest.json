@@ -1,0 +1,2750 @@
+{
+ "repo": "https://github.com/thaymisanc/skill-prototype",
+ "branch": "main",
+ "cdnBase": "https://cdn.jsdelivr.net/gh/thaymisanc/skill-prototype@main/",
+ "rawBase": "https://raw.githubusercontent.com/thaymisanc/skill-prototype/main/",
+ "note": "URL = cdnBase (preferred, correct MIME types) or rawBase + path. Paths are already URL-encoded.",
+ "count": 685,
+ "assets": [
+  {
+   "path": "README.md",
+   "bytes": 834
+  },
+  {
+   "path": "components/navbar/CTV%20-%20Navbar%20Collapsed.png",
+   "bytes": 238287
+  },
+  {
+   "path": "components/navbar/CTV%20-%20Navbar%20Expanded%20with%20Flyout.png",
+   "bytes": 359442
+  },
+  {
+   "path": "components/navbar/CTV%20-%20Navbar%20Expanded.png",
+   "bytes": 324825
+  },
+  {
+   "path": "data/tokens.json",
+   "bytes": 1307327
+  },
+  {
+   "path": "font/FTRegolaNeue-Bold.otf",
+   "bytes": 158124
+  },
+  {
+   "path": "font/FTRegolaNeue-BoldItalic.otf",
+   "bytes": 164392
+  },
+  {
+   "path": "font/FTRegolaNeue-Heavy.otf",
+   "bytes": 153868
+  },
+  {
+   "path": "font/FTRegolaNeue-HeavyItalic.otf",
+   "bytes": 145548
+  },
+  {
+   "path": "font/FTRegolaNeue-Light.otf",
+   "bytes": 152768
+  },
+  {
+   "path": "font/FTRegolaNeue-LightItalic.otf",
+   "bytes": 160184
+  },
+  {
+   "path": "font/FTRegolaNeue-Medium.otf",
+   "bytes": 155568
+  },
+  {
+   "path": "font/FTRegolaNeue-MediumItalic.otf",
+   "bytes": 162640
+  },
+  {
+   "path": "font/FTRegolaNeue-Regular.otf",
+   "bytes": 145280
+  },
+  {
+   "path": "font/FTRegolaNeue-RegularItalic.otf",
+   "bytes": 150900
+  },
+  {
+   "path": "font/FTRegolaNeue-Semibold.otf",
+   "bytes": 156088
+  },
+  {
+   "path": "font/FTRegolaNeue-SemiboldItalic.otf",
+   "bytes": 162920
+  },
+  {
+   "path": "icons/.deprecated/fast-forward-x1.svg",
+   "bytes": 2285
+  },
+  {
+   "path": "icons/.deprecated/fast-forward-x2.svg",
+   "bytes": 2228
+  },
+  {
+   "path": "icons/.deprecated/fast-forward-x3.svg",
+   "bytes": 2143
+  },
+  {
+   "path": "icons/.deprecated/rewind-x1.svg",
+   "bytes": 2285
+  },
+  {
+   "path": "icons/.deprecated/rewind-x2.svg",
+   "bytes": 2230
+  },
+  {
+   "path": "icons/.deprecated/rewind-x3.svg",
+   "bytes": 2175
+  },
+  {
+   "path": "icons/ask-fubo-wave.svg",
+   "bytes": 1068
+  },
+  {
+   "path": "icons/icon-library.json",
+   "bytes": 454172
+  },
+  {
+   "path": "icons/navbar/Navbar%20gradient.png",
+   "bytes": 514259
+  },
+  {
+   "path": "icons/navbar/filled/cart.svg",
+   "bytes": 1851
+  },
+  {
+   "path": "icons/navbar/filled/clapperboard.svg",
+   "bytes": 1096
+  },
+  {
+   "path": "icons/navbar/filled/gear.svg",
+   "bytes": 2248
+  },
+  {
+   "path": "icons/navbar/filled/home.svg",
+   "bytes": 1056
+  },
+  {
+   "path": "icons/navbar/filled/list-rows.svg",
+   "bytes": 609
+  },
+  {
+   "path": "icons/navbar/filled/newspaper.svg",
+   "bytes": 1537
+  },
+  {
+   "path": "icons/navbar/filled/olympics-peacock.svg",
+   "bytes": 4190
+  },
+  {
+   "path": "icons/navbar/filled/play-circle.svg",
+   "bytes": 624
+  },
+  {
+   "path": "icons/navbar/filled/premier-league-lion.svg",
+   "bytes": 6444
+  },
+  {
+   "path": "icons/navbar/filled/pumpkin.svg",
+   "bytes": 4176
+  },
+  {
+   "path": "icons/navbar/filled/remote.svg",
+   "bytes": 1569
+  },
+  {
+   "path": "icons/navbar/filled/search.svg",
+   "bytes": 1670
+  },
+  {
+   "path": "icons/navbar/filled/tray.svg",
+   "bytes": 610
+  },
+  {
+   "path": "icons/navbar/filled/trophy.svg",
+   "bytes": 1586
+  },
+  {
+   "path": "icons/navbar/filled/tv-play.svg",
+   "bytes": 1475
+  },
+  {
+   "path": "icons/navbar/outline/cart.svg",
+   "bytes": 2106
+  },
+  {
+   "path": "icons/navbar/outline/clapperboard.svg",
+   "bytes": 1303
+  },
+  {
+   "path": "icons/navbar/outline/gear.svg",
+   "bytes": 4087
+  },
+  {
+   "path": "icons/navbar/outline/home.svg",
+   "bytes": 1147
+  },
+  {
+   "path": "icons/navbar/outline/list-rows.svg",
+   "bytes": 1027
+  },
+  {
+   "path": "icons/navbar/outline/newspaper.svg",
+   "bytes": 1238
+  },
+  {
+   "path": "icons/navbar/outline/olympics-peacock.svg",
+   "bytes": 6387
+  },
+  {
+   "path": "icons/navbar/outline/play-circle.svg",
+   "bytes": 942
+  },
+  {
+   "path": "icons/navbar/outline/premier-league-lion.svg",
+   "bytes": 6946
+  },
+  {
+   "path": "icons/navbar/outline/pumpkin.svg",
+   "bytes": 7810
+  },
+  {
+   "path": "icons/navbar/outline/remote.svg",
+   "bytes": 1965
+  },
+  {
+   "path": "icons/navbar/outline/search.svg",
+   "bytes": 1401
+  },
+  {
+   "path": "icons/navbar/outline/tray.svg",
+   "bytes": 828
+  },
+  {
+   "path": "icons/navbar/outline/trophy.svg",
+   "bytes": 1762
+  },
+  {
+   "path": "icons/navbar/outline/tv-play.svg",
+   "bytes": 1978
+  },
+  {
+   "path": "icons/navbar/reference.png",
+   "bytes": 68183
+  },
+  {
+   "path": "icons/ui/UI.png",
+   "bytes": 183653
+  },
+  {
+   "path": "icons/ui/filled/accessibility.svg",
+   "bytes": 1903
+  },
+  {
+   "path": "icons/ui/filled/age-10.svg",
+   "bytes": 505
+  },
+  {
+   "path": "icons/ui/filled/age-12.svg",
+   "bytes": 488
+  },
+  {
+   "path": "icons/ui/filled/age-16.svg",
+   "bytes": 586
+  },
+  {
+   "path": "icons/ui/filled/age-18.svg",
+   "bytes": 727
+  },
+  {
+   "path": "icons/ui/filled/airplay.svg",
+   "bytes": 1540
+  },
+  {
+   "path": "icons/ui/filled/american-football.svg",
+   "bytes": 3196
+  },
+  {
+   "path": "icons/ui/filled/antenna.svg",
+   "bytes": 3565
+  },
+  {
+   "path": "icons/ui/filled/arrow-down-circle.svg",
+   "bytes": 1402
+  },
+  {
+   "path": "icons/ui/filled/arrow-down.svg",
+   "bytes": 944
+  },
+  {
+   "path": "icons/ui/filled/arrow-left-circle.svg",
+   "bytes": 1594
+  },
+  {
+   "path": "icons/ui/filled/arrow-left.svg",
+   "bytes": 912
+  },
+  {
+   "path": "icons/ui/filled/arrow-right-circle.svg",
+   "bytes": 1403
+  },
+  {
+   "path": "icons/ui/filled/arrow-right.svg",
+   "bytes": 920
+  },
+  {
+   "path": "icons/ui/filled/arrow-up-circle.svg",
+   "bytes": 1597
+  },
+  {
+   "path": "icons/ui/filled/arrow-up.svg",
+   "bytes": 923
+  },
+  {
+   "path": "icons/ui/filled/audio-description.svg",
+   "bytes": 756
+  },
+  {
+   "path": "icons/ui/filled/audio-wave.svg",
+   "bytes": 907
+  },
+  {
+   "path": "icons/ui/filled/baby.svg",
+   "bytes": 3331
+  },
+  {
+   "path": "icons/ui/filled/backspace.svg",
+   "bytes": 1990
+  },
+  {
+   "path": "icons/ui/filled/bars-short.svg",
+   "bytes": 533
+  },
+  {
+   "path": "icons/ui/filled/bars-wide.svg",
+   "bytes": 671
+  },
+  {
+   "path": "icons/ui/filled/baseball.svg",
+   "bytes": 6281
+  },
+  {
+   "path": "icons/ui/filled/basketball.svg",
+   "bytes": 4109
+  },
+  {
+   "path": "icons/ui/filled/bell.svg",
+   "bytes": 2490
+  },
+  {
+   "path": "icons/ui/filled/bold.svg",
+   "bytes": 1317
+  },
+  {
+   "path": "icons/ui/filled/calendar-dots.svg",
+   "bytes": 3687
+  },
+  {
+   "path": "icons/ui/filled/calendar.svg",
+   "bytes": 1186
+  },
+  {
+   "path": "icons/ui/filled/caret-down.svg",
+   "bytes": 750
+  },
+  {
+   "path": "icons/ui/filled/caret-left.svg",
+   "bytes": 753
+  },
+  {
+   "path": "icons/ui/filled/caret-right.svg",
+   "bytes": 749
+  },
+  {
+   "path": "icons/ui/filled/caret-up.svg",
+   "bytes": 754
+  },
+  {
+   "path": "icons/ui/filled/cast.svg",
+   "bytes": 2213
+  },
+  {
+   "path": "icons/ui/filled/chat-alert.svg",
+   "bytes": 1627
+  },
+  {
+   "path": "icons/ui/filled/circle-solid.svg",
+   "bytes": 599
+  },
+  {
+   "path": "icons/ui/filled/clock-circle.svg",
+   "bytes": 2037
+  },
+  {
+   "path": "icons/ui/filled/clock.svg",
+   "bytes": 1033
+  },
+  {
+   "path": "icons/ui/filled/closed-captions.svg",
+   "bytes": 3089
+  },
+  {
+   "path": "icons/ui/filled/cloud-check.svg",
+   "bytes": 1991
+  },
+  {
+   "path": "icons/ui/filled/cloud-sun.svg",
+   "bytes": 2710
+  },
+  {
+   "path": "icons/ui/filled/contact-card.svg",
+   "bytes": 2577
+  },
+  {
+   "path": "icons/ui/filled/cookie.svg",
+   "bytes": 3325
+  },
+  {
+   "path": "icons/ui/filled/copy.svg",
+   "bytes": 765
+  },
+  {
+   "path": "icons/ui/filled/credit-card.svg",
+   "bytes": 1179
+  },
+  {
+   "path": "icons/ui/filled/devices.svg",
+   "bytes": 1725
+  },
+  {
+   "path": "icons/ui/filled/dots-grid.svg",
+   "bytes": 1886
+  },
+  {
+   "path": "icons/ui/filled/dots-horizontal.svg",
+   "bytes": 706
+  },
+  {
+   "path": "icons/ui/filled/dots-vertical.svg",
+   "bytes": 706
+  },
+  {
+   "path": "icons/ui/filled/exclamation-circle.svg",
+   "bytes": 1409
+  },
+  {
+   "path": "icons/ui/filled/expand.svg",
+   "bytes": 958
+  },
+  {
+   "path": "icons/ui/filled/eye-slash.svg",
+   "bytes": 2040
+  },
+  {
+   "path": "icons/ui/filled/eye.svg",
+   "bytes": 1137
+  },
+  {
+   "path": "icons/ui/filled/fast-forward.svg",
+   "bytes": 703
+  },
+  {
+   "path": "icons/ui/filled/flag.svg",
+   "bytes": 935
+  },
+  {
+   "path": "icons/ui/filled/golf.svg",
+   "bytes": 2438
+  },
+  {
+   "path": "icons/ui/filled/grid.svg",
+   "bytes": 1037
+  },
+  {
+   "path": "icons/ui/filled/headphones.svg",
+   "bytes": 1194
+  },
+  {
+   "path": "icons/ui/filled/heart.svg",
+   "bytes": 564
+  },
+  {
+   "path": "icons/ui/filled/hockey-sticks.svg",
+   "bytes": 1679
+  },
+  {
+   "path": "icons/ui/filled/info-circle.svg",
+   "bytes": 1583
+  },
+  {
+   "path": "icons/ui/filled/layout-sidebar.svg",
+   "bytes": 610
+  },
+  {
+   "path": "icons/ui/filled/lifebuoy.svg",
+   "bytes": 1494
+  },
+  {
+   "path": "icons/ui/filled/lightning.svg",
+   "bytes": 1022
+  },
+  {
+   "path": "icons/ui/filled/list-bullets.svg",
+   "bytes": 2658
+  },
+  {
+   "path": "icons/ui/filled/lock.svg",
+   "bytes": 523
+  },
+  {
+   "path": "icons/ui/filled/mail.svg",
+   "bytes": 722
+  },
+  {
+   "path": "icons/ui/filled/map-pin.svg",
+   "bytes": 941
+  },
+  {
+   "path": "icons/ui/filled/microphone.svg",
+   "bytes": 1306
+  },
+  {
+   "path": "icons/ui/filled/minus-circle.svg",
+   "bytes": 953
+  },
+  {
+   "path": "icons/ui/filled/monitor-play.svg",
+   "bytes": 1465
+  },
+  {
+   "path": "icons/ui/filled/pause.svg",
+   "bytes": 530
+  },
+  {
+   "path": "icons/ui/filled/pencil.svg",
+   "bytes": 443
+  },
+  {
+   "path": "icons/ui/filled/picture-in-picture.svg",
+   "bytes": 413
+  },
+  {
+   "path": "icons/ui/filled/play-circle.svg",
+   "bytes": 1150
+  },
+  {
+   "path": "icons/ui/filled/play.svg",
+   "bytes": 735
+  },
+  {
+   "path": "icons/ui/filled/plus-circle.svg",
+   "bytes": 1318
+  },
+  {
+   "path": "icons/ui/filled/question-circle.svg",
+   "bytes": 1720
+  },
+  {
+   "path": "icons/ui/filled/radio-button.svg",
+   "bytes": 1290
+  },
+  {
+   "path": "icons/ui/filled/receipt.svg",
+   "bytes": 1659
+  },
+  {
+   "path": "icons/ui/filled/record-circle-grey.svg",
+   "bytes": 763
+  },
+  {
+   "path": "icons/ui/filled/record-dot.svg",
+   "bytes": 1073
+  },
+  {
+   "path": "icons/ui/filled/record-stop-pink.svg",
+   "bytes": 746
+  },
+  {
+   "path": "icons/ui/filled/record-stop-red.svg",
+   "bytes": 746
+  },
+  {
+   "path": "icons/ui/filled/record.svg",
+   "bytes": 1290
+  },
+  {
+   "path": "icons/ui/filled/rewind.svg",
+   "bytes": 708
+  },
+  {
+   "path": "icons/ui/filled/scales.svg",
+   "bytes": 1485
+  },
+  {
+   "path": "icons/ui/filled/scroll.svg",
+   "bytes": 2035
+  },
+  {
+   "path": "icons/ui/filled/share.svg",
+   "bytes": 1340
+  },
+  {
+   "path": "icons/ui/filled/shield-check.svg",
+   "bytes": 1279
+  },
+  {
+   "path": "icons/ui/filled/sign-out.svg",
+   "bytes": 1428
+  },
+  {
+   "path": "icons/ui/filled/skip-back.svg",
+   "bytes": 452
+  },
+  {
+   "path": "icons/ui/filled/skip-forward.svg",
+   "bytes": 461
+  },
+  {
+   "path": "icons/ui/filled/sliders.svg",
+   "bytes": 2416
+  },
+  {
+   "path": "icons/ui/filled/snowflake.svg",
+   "bytes": 3693
+  },
+  {
+   "path": "icons/ui/filled/soccer-ball.svg",
+   "bytes": 2167
+  },
+  {
+   "path": "icons/ui/filled/sort-arrows.svg",
+   "bytes": 844
+  },
+  {
+   "path": "icons/ui/filled/star-list.svg",
+   "bytes": 1410
+  },
+  {
+   "path": "icons/ui/filled/star-slash.svg",
+   "bytes": 1012
+  },
+  {
+   "path": "icons/ui/filled/star.svg",
+   "bytes": 739
+  },
+  {
+   "path": "icons/ui/filled/stop.svg",
+   "bytes": 544
+  },
+  {
+   "path": "icons/ui/filled/sun.svg",
+   "bytes": 4254
+  },
+  {
+   "path": "icons/ui/filled/swap-arrows.svg",
+   "bytes": 1196
+  },
+  {
+   "path": "icons/ui/filled/tag.svg",
+   "bytes": 675
+  },
+  {
+   "path": "icons/ui/filled/tennis-ball.svg",
+   "bytes": 2940
+  },
+  {
+   "path": "icons/ui/filled/trash.svg",
+   "bytes": 1098
+  },
+  {
+   "path": "icons/ui/filled/tv.svg",
+   "bytes": 1373
+  },
+  {
+   "path": "icons/ui/filled/undo.svg",
+   "bytes": 1305
+  },
+  {
+   "path": "icons/ui/filled/user-circle-minus.svg",
+   "bytes": 2520
+  },
+  {
+   "path": "icons/ui/filled/user-circle.svg",
+   "bytes": 1783
+  },
+  {
+   "path": "icons/ui/filled/volleyball.svg",
+   "bytes": 1404
+  },
+  {
+   "path": "icons/ui/filled/volume-mute.svg",
+   "bytes": 1626
+  },
+  {
+   "path": "icons/ui/filled/volume.svg",
+   "bytes": 1582
+  },
+  {
+   "path": "icons/ui/filled/wrench.svg",
+   "bytes": 1299
+  },
+  {
+   "path": "icons/ui/filled/x-circle.svg",
+   "bytes": 2007
+  },
+  {
+   "path": "icons/ui/outline/4k.svg",
+   "bytes": 801
+  },
+  {
+   "path": "icons/ui/outline/accessibility.svg",
+   "bytes": 2376
+  },
+  {
+   "path": "icons/ui/outline/airplay.svg",
+   "bytes": 1885
+  },
+  {
+   "path": "icons/ui/outline/american-football.svg",
+   "bytes": 3256
+  },
+  {
+   "path": "icons/ui/outline/antenna.svg",
+   "bytes": 3621
+  },
+  {
+   "path": "icons/ui/outline/arrow-down-circle.svg",
+   "bytes": 2063
+  },
+  {
+   "path": "icons/ui/outline/arrow-down.svg",
+   "bytes": 956
+  },
+  {
+   "path": "icons/ui/outline/arrow-left-circle.svg",
+   "bytes": 2059
+  },
+  {
+   "path": "icons/ui/outline/arrow-left.svg",
+   "bytes": 1142
+  },
+  {
+   "path": "icons/ui/outline/arrow-right-circle.svg",
+   "bytes": 1872
+  },
+  {
+   "path": "icons/ui/outline/arrow-right.svg",
+   "bytes": 956
+  },
+  {
+   "path": "icons/ui/outline/arrow-up-circle.svg",
+   "bytes": 2066
+  },
+  {
+   "path": "icons/ui/outline/arrow-up.svg",
+   "bytes": 1151
+  },
+  {
+   "path": "icons/ui/outline/audio-wave.svg",
+   "bytes": 908
+  },
+  {
+   "path": "icons/ui/outline/baby.svg",
+   "bytes": 3139
+  },
+  {
+   "path": "icons/ui/outline/backspace.svg",
+   "bytes": 2144
+  },
+  {
+   "path": "icons/ui/outline/bars-short.svg",
+   "bytes": 690
+  },
+  {
+   "path": "icons/ui/outline/bars-wide.svg",
+   "bytes": 824
+  },
+  {
+   "path": "icons/ui/outline/baseball.svg",
+   "bytes": 5280
+  },
+  {
+   "path": "icons/ui/outline/basketball.svg",
+   "bytes": 1538
+  },
+  {
+   "path": "icons/ui/outline/bell-off.svg",
+   "bytes": 2671
+  },
+  {
+   "path": "icons/ui/outline/bell.svg",
+   "bytes": 2799
+  },
+  {
+   "path": "icons/ui/outline/bold.svg",
+   "bytes": 1030
+  },
+  {
+   "path": "icons/ui/outline/calendar-dots.svg",
+   "bytes": 2144
+  },
+  {
+   "path": "icons/ui/outline/calendar.svg",
+   "bytes": 1213
+  },
+  {
+   "path": "icons/ui/outline/caret-down.svg",
+   "bytes": 973
+  },
+  {
+   "path": "icons/ui/outline/caret-left.svg",
+   "bytes": 537
+  },
+  {
+   "path": "icons/ui/outline/caret-right.svg",
+   "bytes": 974
+  },
+  {
+   "path": "icons/ui/outline/caret-up.svg",
+   "bytes": 964
+  },
+  {
+   "path": "icons/ui/outline/cast.svg",
+   "bytes": 2309
+  },
+  {
+   "path": "icons/ui/outline/chat-alert.svg",
+   "bytes": 1284
+  },
+  {
+   "path": "icons/ui/outline/check.svg",
+   "bytes": 782
+  },
+  {
+   "path": "icons/ui/outline/circle-dot.svg",
+   "bytes": 1272
+  },
+  {
+   "path": "icons/ui/outline/clock.svg",
+   "bytes": 1496
+  },
+  {
+   "path": "icons/ui/outline/close.svg",
+   "bytes": 1199
+  },
+  {
+   "path": "icons/ui/outline/closed-captions.svg",
+   "bytes": 3106
+  },
+  {
+   "path": "icons/ui/outline/cloud-check.svg",
+   "bytes": 2437
+  },
+  {
+   "path": "icons/ui/outline/contact-card.svg",
+   "bytes": 2612
+  },
+  {
+   "path": "icons/ui/outline/cookie.svg",
+   "bytes": 2219
+  },
+  {
+   "path": "icons/ui/outline/copy-plus.svg",
+   "bytes": 913
+  },
+  {
+   "path": "icons/ui/outline/copy.svg",
+   "bytes": 788
+  },
+  {
+   "path": "icons/ui/outline/credit-card.svg",
+   "bytes": 738
+  },
+  {
+   "path": "icons/ui/outline/devices.svg",
+   "bytes": 1436
+  },
+  {
+   "path": "icons/ui/outline/ear-off.svg",
+   "bytes": 3163
+  },
+  {
+   "path": "icons/ui/outline/exclamation-circle.svg",
+   "bytes": 1876
+  },
+  {
+   "path": "icons/ui/outline/expand.svg",
+   "bytes": 1026
+  },
+  {
+   "path": "icons/ui/outline/external-link.svg",
+   "bytes": 1426
+  },
+  {
+   "path": "icons/ui/outline/eye-slash.svg",
+   "bytes": 3734
+  },
+  {
+   "path": "icons/ui/outline/eye.svg",
+   "bytes": 1859
+  },
+  {
+   "path": "icons/ui/outline/flag.svg",
+   "bytes": 1337
+  },
+  {
+   "path": "icons/ui/outline/forward-10.svg",
+   "bytes": 1190
+  },
+  {
+   "path": "icons/ui/outline/forward-15.svg",
+   "bytes": 1095
+  },
+  {
+   "path": "icons/ui/outline/fullscreen-exit.svg",
+   "bytes": 1893
+  },
+  {
+   "path": "icons/ui/outline/fullscreen.svg",
+   "bytes": 1874
+  },
+  {
+   "path": "icons/ui/outline/golf.svg",
+   "bytes": 3081
+  },
+  {
+   "path": "icons/ui/outline/grid.svg",
+   "bytes": 1131
+  },
+  {
+   "path": "icons/ui/outline/headphones.svg",
+   "bytes": 1985
+  },
+  {
+   "path": "icons/ui/outline/heart.svg",
+   "bytes": 1095
+  },
+  {
+   "path": "icons/ui/outline/history.svg",
+   "bytes": 2435
+  },
+  {
+   "path": "icons/ui/outline/hockey-sticks.svg",
+   "bytes": 2073
+  },
+  {
+   "path": "icons/ui/outline/image-off.svg",
+   "bytes": 2205
+  },
+  {
+   "path": "icons/ui/outline/info-circle.svg",
+   "bytes": 2040
+  },
+  {
+   "path": "icons/ui/outline/layout-sidebar.svg",
+   "bytes": 753
+  },
+  {
+   "path": "icons/ui/outline/lifebuoy.svg",
+   "bytes": 1951
+  },
+  {
+   "path": "icons/ui/outline/lightning.svg",
+   "bytes": 876
+  },
+  {
+   "path": "icons/ui/outline/lock.svg",
+   "bytes": 548
+  },
+  {
+   "path": "icons/ui/outline/loop.svg",
+   "bytes": 1002
+  },
+  {
+   "path": "icons/ui/outline/mail.svg",
+   "bytes": 459
+  },
+  {
+   "path": "icons/ui/outline/map-pin.svg",
+   "bytes": 1726
+  },
+  {
+   "path": "icons/ui/outline/menu.svg",
+   "bytes": 757
+  },
+  {
+   "path": "icons/ui/outline/microphone.svg",
+   "bytes": 1633
+  },
+  {
+   "path": "icons/ui/outline/minus-circle.svg",
+   "bytes": 1419
+  },
+  {
+   "path": "icons/ui/outline/minus.svg",
+   "bytes": 467
+  },
+  {
+   "path": "icons/ui/outline/monitor-play.svg",
+   "bytes": 1007
+  },
+  {
+   "path": "icons/ui/outline/pause.svg",
+   "bytes": 624
+  },
+  {
+   "path": "icons/ui/outline/pencil.svg",
+   "bytes": 902
+  },
+  {
+   "path": "icons/ui/outline/phone-call.svg",
+   "bytes": 3483
+  },
+  {
+   "path": "icons/ui/outline/picture-in-picture.svg",
+   "bytes": 442
+  },
+  {
+   "path": "icons/ui/outline/play-circle.svg",
+   "bytes": 843
+  },
+  {
+   "path": "icons/ui/outline/play.svg",
+   "bytes": 823
+  },
+  {
+   "path": "icons/ui/outline/plus-circle.svg",
+   "bytes": 1783
+  },
+  {
+   "path": "icons/ui/outline/plus.svg",
+   "bytes": 820
+  },
+  {
+   "path": "icons/ui/outline/question-circle.svg",
+   "bytes": 2201
+  },
+  {
+   "path": "icons/ui/outline/radio-button.svg",
+   "bytes": 1123
+  },
+  {
+   "path": "icons/ui/outline/receipt.svg",
+   "bytes": 1363
+  },
+  {
+   "path": "icons/ui/outline/replay-10.svg",
+   "bytes": 1251
+  },
+  {
+   "path": "icons/ui/outline/replay-15.svg",
+   "bytes": 1168
+  },
+  {
+   "path": "icons/ui/outline/rotate-ccw.svg",
+   "bytes": 661
+  },
+  {
+   "path": "icons/ui/outline/rotate-cw.svg",
+   "bytes": 605
+  },
+  {
+   "path": "icons/ui/outline/scales.svg",
+   "bytes": 1616
+  },
+  {
+   "path": "icons/ui/outline/scroll.svg",
+   "bytes": 2748
+  },
+  {
+   "path": "icons/ui/outline/share.svg",
+   "bytes": 1686
+  },
+  {
+   "path": "icons/ui/outline/shield-check.svg",
+   "bytes": 955
+  },
+  {
+   "path": "icons/ui/outline/sign-out.svg",
+   "bytes": 985
+  },
+  {
+   "path": "icons/ui/outline/skip-back.svg",
+   "bytes": 556
+  },
+  {
+   "path": "icons/ui/outline/skip-forward.svg",
+   "bytes": 559
+  },
+  {
+   "path": "icons/ui/outline/sliders.svg",
+   "bytes": 3732
+  },
+  {
+   "path": "icons/ui/outline/snowflake.svg",
+   "bytes": 1824
+  },
+  {
+   "path": "icons/ui/outline/soccer-ball.svg",
+   "bytes": 1848
+  },
+  {
+   "path": "icons/ui/outline/sort-arrows.svg",
+   "bytes": 2144
+  },
+  {
+   "path": "icons/ui/outline/star-list.svg",
+   "bytes": 1643
+  },
+  {
+   "path": "icons/ui/outline/star-slash.svg",
+   "bytes": 1819
+  },
+  {
+   "path": "icons/ui/outline/star.svg",
+   "bytes": 1210
+  },
+  {
+   "path": "icons/ui/outline/stop-circle.svg",
+   "bytes": 1344
+  },
+  {
+   "path": "icons/ui/outline/stop.svg",
+   "bytes": 578
+  },
+  {
+   "path": "icons/ui/outline/sun.svg",
+   "bytes": 2385
+  },
+  {
+   "path": "icons/ui/outline/swap-arrows.svg",
+   "bytes": 1358
+  },
+  {
+   "path": "icons/ui/outline/tag.svg",
+   "bytes": 999
+  },
+  {
+   "path": "icons/ui/outline/tennis-ball.svg",
+   "bytes": 1531
+  },
+  {
+   "path": "icons/ui/outline/trash.svg",
+   "bytes": 1230
+  },
+  {
+   "path": "icons/ui/outline/tv.svg",
+   "bytes": 1102
+  },
+  {
+   "path": "icons/ui/outline/undo.svg",
+   "bytes": 1179
+  },
+  {
+   "path": "icons/ui/outline/user-circle-minus.svg",
+   "bytes": 2598
+  },
+  {
+   "path": "icons/ui/outline/user-circle.svg",
+   "bytes": 1452
+  },
+  {
+   "path": "icons/ui/outline/venus.svg",
+   "bytes": 1687
+  },
+  {
+   "path": "icons/ui/outline/volleyball.svg",
+   "bytes": 1841
+  },
+  {
+   "path": "icons/ui/outline/volume-mute.svg",
+   "bytes": 1790
+  },
+  {
+   "path": "icons/ui/outline/volume.svg",
+   "bytes": 1751
+  },
+  {
+   "path": "icons/ui/outline/wifi-off.svg",
+   "bytes": 4421
+  },
+  {
+   "path": "icons/ui/outline/wind.svg",
+   "bytes": 2529
+  },
+  {
+   "path": "icons/ui/outline/wrench.svg",
+   "bytes": 2654
+  },
+  {
+   "path": "icons/ui/outline/x-circle.svg",
+   "bytes": 2477
+  },
+  {
+   "path": "image%20assets/cards/12-Monkeys-Movie-Poster-1995.jpg",
+   "bytes": 44126
+  },
+  {
+   "path": "image%20assets/cards/README.txt",
+   "bytes": 675
+  },
+  {
+   "path": "image%20assets/cards/avengers.jpg",
+   "bytes": 49003
+  },
+  {
+   "path": "image%20assets/cards/digger-poster.png",
+   "bytes": 32625
+  },
+  {
+   "path": "image%20assets/cards/digger.avif",
+   "bytes": 14877
+  },
+  {
+   "path": "image%20assets/cards/everythingeverywhere.jpg",
+   "bytes": 619520
+  },
+  {
+   "path": "image%20assets/cards/firstthingsfirst.jpg",
+   "bytes": 39958
+  },
+  {
+   "path": "image%20assets/cards/gone-girl.webp",
+   "bytes": 9902
+  },
+  {
+   "path": "image%20assets/cards/joker.jpg",
+   "bytes": 187403
+  },
+  {
+   "path": "image%20assets/cards/jumanji.jpg",
+   "bytes": 52478
+  },
+  {
+   "path": "image%20assets/cards/mlbnow.jpg",
+   "bytes": 32964
+  },
+  {
+   "path": "image%20assets/cards/pulpfiction.jpg",
+   "bytes": 32263
+  },
+  {
+   "path": "image%20assets/cards/shooter.jpg",
+   "bytes": 1062687
+  },
+  {
+   "path": "image%20assets/cards/skyfall.jpg",
+   "bytes": 108379
+  },
+  {
+   "path": "image%20assets/channels-trim/amc.png",
+   "bytes": 3908
+  },
+  {
+   "path": "image%20assets/channels-trim/disney.png",
+   "bytes": 13247
+  },
+  {
+   "path": "image%20assets/channels-trim/espn.png",
+   "bytes": 3571
+  },
+  {
+   "path": "image%20assets/channels-trim/espn2.png",
+   "bytes": 3877
+  },
+  {
+   "path": "image%20assets/channels-trim/fox.png",
+   "bytes": 4103
+  },
+  {
+   "path": "image%20assets/channels-trim/fs2.png",
+   "bytes": 2008
+  },
+  {
+   "path": "image%20assets/channels-trim/hallmark.png",
+   "bytes": 11115
+  },
+  {
+   "path": "image%20assets/channels-trim/nbc.png",
+   "bytes": 8131
+  },
+  {
+   "path": "image%20assets/channels-trim/nick-jr.png",
+   "bytes": 3972
+  },
+  {
+   "path": "image%20assets/channels-trim/usa.png",
+   "bytes": 4158
+  },
+  {
+   "path": "image%20assets/channels/amc.png",
+   "bytes": 5187
+  },
+  {
+   "path": "image%20assets/channels/disney.png",
+   "bytes": 15138
+  },
+  {
+   "path": "image%20assets/channels/espn.png",
+   "bytes": 4424
+  },
+  {
+   "path": "image%20assets/channels/espn2.png",
+   "bytes": 4927
+  },
+  {
+   "path": "image%20assets/channels/fox.png",
+   "bytes": 5495
+  },
+  {
+   "path": "image%20assets/channels/fs2.png",
+   "bytes": 3227
+  },
+  {
+   "path": "image%20assets/channels/hallmark.png",
+   "bytes": 12221
+  },
+  {
+   "path": "image%20assets/channels/nbc.png",
+   "bytes": 9701
+  },
+  {
+   "path": "image%20assets/channels/nick-jr.png",
+   "bytes": 5376
+  },
+  {
+   "path": "image%20assets/channels/usa.png",
+   "bytes": 5436
+  },
+  {
+   "path": "image%20assets/featured%20on%20fubo/3b5aa4f8-3b88-4715-abaf-419482caacff.png",
+   "bytes": 734612
+  },
+  {
+   "path": "image%20assets/featured%20on%20fubo/4fb8b9d8-867a-406b-8bc6-9a77b51d6af5.png",
+   "bytes": 673502
+  },
+  {
+   "path": "image%20assets/featured%20on%20fubo/56d7f7f5-1d65-430c-93c4-1656cf13971e.png",
+   "bytes": 873912
+  },
+  {
+   "path": "image%20assets/featured%20on%20fubo/90bb6f1c-a76c-47fc-877e-22f711bcaf6e.png",
+   "bytes": 691775
+  },
+  {
+   "path": "image%20assets/movies/01.png",
+   "bytes": 288728
+  },
+  {
+   "path": "image%20assets/movies/02.png",
+   "bytes": 267181
+  },
+  {
+   "path": "image%20assets/movies/03.png",
+   "bytes": 269120
+  },
+  {
+   "path": "image%20assets/movies/04.png",
+   "bytes": 481739
+  },
+  {
+   "path": "image%20assets/movies/05.png",
+   "bytes": 475491
+  },
+  {
+   "path": "image%20assets/movies/06.png",
+   "bytes": 289156
+  },
+  {
+   "path": "image%20assets/movies/07.png",
+   "bytes": 465998
+  },
+  {
+   "path": "image%20assets/movies/08.png",
+   "bytes": 442340
+  },
+  {
+   "path": "image%20assets/movies/09.png",
+   "bytes": 385325
+  },
+  {
+   "path": "image%20assets/movies/10.png",
+   "bytes": 452788
+  },
+  {
+   "path": "image%20assets/movies/11.png",
+   "bytes": 501697
+  },
+  {
+   "path": "image%20assets/movies/12.png",
+   "bytes": 356514
+  },
+  {
+   "path": "image%20assets/movies/13.png",
+   "bytes": 458344
+  },
+  {
+   "path": "image%20assets/movies/14.png",
+   "bytes": 409999
+  },
+  {
+   "path": "image%20assets/movies/15.png",
+   "bytes": 423758
+  },
+  {
+   "path": "image%20assets/movies/16.png",
+   "bytes": 289516
+  },
+  {
+   "path": "image%20assets/movies/17.png",
+   "bytes": 523289
+  },
+  {
+   "path": "image%20assets/movies/18.png",
+   "bytes": 365607
+  },
+  {
+   "path": "image%20assets/movies/19.png",
+   "bytes": 372226
+  },
+  {
+   "path": "image%20assets/movies/20.png",
+   "bytes": 402379
+  },
+  {
+   "path": "image%20assets/movies/21.png",
+   "bytes": 481323
+  },
+  {
+   "path": "image%20assets/movies/22.png",
+   "bytes": 394307
+  },
+  {
+   "path": "image%20assets/movies/23.png",
+   "bytes": 404515
+  },
+  {
+   "path": "image%20assets/movies/24.png",
+   "bytes": 308574
+  },
+  {
+   "path": "image%20assets/movies/25.png",
+   "bytes": 436788
+  },
+  {
+   "path": "image%20assets/movies/26.png",
+   "bytes": 339887
+  },
+  {
+   "path": "image%20assets/movies/27.png",
+   "bytes": 351326
+  },
+  {
+   "path": "image%20assets/movies/28.png",
+   "bytes": 296730
+  },
+  {
+   "path": "image%20assets/movies/29.png",
+   "bytes": 409639
+  },
+  {
+   "path": "image%20assets/movies/30.png",
+   "bytes": 271099
+  },
+  {
+   "path": "image%20assets/movies/31.png",
+   "bytes": 443520
+  },
+  {
+   "path": "image%20assets/movies/32.png",
+   "bytes": 420831
+  },
+  {
+   "path": "image%20assets/movies/33.png",
+   "bytes": 390402
+  },
+  {
+   "path": "image%20assets/movies/34.png",
+   "bytes": 472132
+  },
+  {
+   "path": "image%20assets/movies/35.png",
+   "bytes": 332634
+  },
+  {
+   "path": "image%20assets/movies/36.png",
+   "bytes": 302956
+  },
+  {
+   "path": "image%20assets/movies/37.png",
+   "bytes": 350807
+  },
+  {
+   "path": "image%20assets/movies/38.png",
+   "bytes": 410083
+  },
+  {
+   "path": "image%20assets/movies/39.png",
+   "bytes": 350794
+  },
+  {
+   "path": "image%20assets/movies/40.png",
+   "bytes": 357400
+  },
+  {
+   "path": "image%20assets/movies/41.png",
+   "bytes": 268494
+  },
+  {
+   "path": "image%20assets/movies/42.png",
+   "bytes": 456830
+  },
+  {
+   "path": "image%20assets/movies/43.png",
+   "bytes": 312882
+  },
+  {
+   "path": "image%20assets/movies/a%20man%20called%20otto.jpeg",
+   "bytes": 37110
+  },
+  {
+   "path": "image%20assets/movies/a%20song%20for%20christmas.png",
+   "bytes": 380748
+  },
+  {
+   "path": "image%20assets/movies/allegiant.png",
+   "bytes": 516066
+  },
+  {
+   "path": "image%20assets/movies/castaway.jpeg",
+   "bytes": 37560
+  },
+  {
+   "path": "image%20assets/movies/christmas%20love%20story.png",
+   "bytes": 586545
+  },
+  {
+   "path": "image%20assets/movies/christmas1.webp",
+   "bytes": 35964
+  },
+  {
+   "path": "image%20assets/movies/christmas4.jpeg",
+   "bytes": 47412
+  },
+  {
+   "path": "image%20assets/movies/christmas5.jpeg",
+   "bytes": 17397
+  },
+  {
+   "path": "image%20assets/movies/forrest%20gump.jpg",
+   "bytes": 23532
+  },
+  {
+   "path": "image%20assets/movies/my%20christmas%20love.png",
+   "bytes": 539932
+  },
+  {
+   "path": "image%20assets/movies/p12101353_v_v8_ab.jpg",
+   "bytes": 8095
+  },
+  {
+   "path": "image%20assets/movies/p13805148_v_v8_ab.jpg",
+   "bytes": 51068
+  },
+  {
+   "path": "image%20assets/movies/p14773322_b_v11_aa.jpg",
+   "bytes": 53845
+  },
+  {
+   "path": "image%20assets/movies/p15684_v_v12_aa.jpg",
+   "bytes": 45705
+  },
+  {
+   "path": "image%20assets/movies/p15724355_v_v12_ad.jpg",
+   "bytes": 25409
+  },
+  {
+   "path": "image%20assets/movies/p159836_v_h8_am.jpg",
+   "bytes": 6559
+  },
+  {
+   "path": "image%20assets/movies/p16762657_v_v12_ad.jpg",
+   "bytes": 54000
+  },
+  {
+   "path": "image%20assets/movies/p17198_v_v12_ay.jpg",
+   "bytes": 48026
+  },
+  {
+   "path": "image%20assets/movies/p17487_v_v8_aa.jpg",
+   "bytes": 13726
+  },
+  {
+   "path": "image%20assets/movies/p180548_v_v8_an.jpg",
+   "bytes": 50119
+  },
+  {
+   "path": "image%20assets/movies/p19205507_v_h8_aa.jpg",
+   "bytes": 15877
+  },
+  {
+   "path": "image%20assets/movies/p19276058_v_h10_ab.jpg",
+   "bytes": 37282
+  },
+  {
+   "path": "image%20assets/movies/p19678_v_v8_ad.jpg",
+   "bytes": 17275
+  },
+  {
+   "path": "image%20assets/movies/p19852_v_v12_af.jpg",
+   "bytes": 51873
+  },
+  {
+   "path": "image%20assets/movies/p20130736_v_v12_ao.jpg",
+   "bytes": 63645
+  },
+  {
+   "path": "image%20assets/movies/p24765616_v_h8_an.jpg",
+   "bytes": 8990
+  },
+  {
+   "path": "image%20assets/movies/p25533804_v_v12_aa.jpg",
+   "bytes": 64819
+  },
+  {
+   "path": "image%20assets/movies/p27249015_v_h10_as.jpg",
+   "bytes": 6187
+  },
+  {
+   "path": "image%20assets/movies/p27462_v_v12_am.jpg",
+   "bytes": 47302
+  },
+  {
+   "path": "image%20assets/movies/p28473495_v_v12_aa.jpg",
+   "bytes": 38969
+  },
+  {
+   "path": "image%20assets/movies/p28532105_v_v11_ab.jpg",
+   "bytes": 45220
+  },
+  {
+   "path": "image%20assets/movies/p30506415_b_v12_as.jpg",
+   "bytes": 56011
+  },
+  {
+   "path": "image%20assets/movies/p31319995_v_v12_ac.jpg",
+   "bytes": 51677
+  },
+  {
+   "path": "image%20assets/movies/p31622213_v_v12_aa.jpg",
+   "bytes": 7277
+  },
+  {
+   "path": "image%20assets/movies/p34255496_v_v12_aa.jpg",
+   "bytes": 102766
+  },
+  {
+   "path": "image%20assets/movies/p34255683_v_v12_aa.jpg",
+   "bytes": 158208
+  },
+  {
+   "path": "image%20assets/movies/p34270021_v_v12_aa.jpg",
+   "bytes": 107619
+  },
+  {
+   "path": "image%20assets/movies/p34270030_v_v12_aa.jpg",
+   "bytes": 152856
+  },
+  {
+   "path": "image%20assets/movies/p472_v_v11_aa.jpg",
+   "bytes": 79981
+  },
+  {
+   "path": "image%20assets/movies/p7937506_v_v8_ac.jpg",
+   "bytes": 118480
+  },
+  {
+   "path": "image%20assets/movies/p8603_v_h10_ac.jpg",
+   "bytes": 16762
+  },
+  {
+   "path": "image%20assets/movies/p8815605_v_v11_al.jpg",
+   "bytes": 23150
+  },
+  {
+   "path": "image%20assets/movies/p9670463_v_v8_ab.jpg",
+   "bytes": 73867
+  },
+  {
+   "path": "image%20assets/movies/shes%20the%20man.png",
+   "bytes": 215194
+  },
+  {
+   "path": "image%20assets/news/p19991910_b_h8_aa.jpg",
+   "bytes": 17066
+  },
+  {
+   "path": "image%20assets/news/p23801375_b_h8_ah.jpg",
+   "bytes": 53034
+  },
+  {
+   "path": "image%20assets/news/p31819629_b_h8_ab.jpg",
+   "bytes": 20740
+  },
+  {
+   "path": "image%20assets/news/p949199_b_h10_ae.jpg",
+   "bytes": 14805
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank1.svg",
+   "bytes": 1095
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank10.svg",
+   "bytes": 2322
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank2.svg",
+   "bytes": 1871
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank3.svg",
+   "bytes": 2333
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank4.svg",
+   "bytes": 1755
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank5.svg",
+   "bytes": 2172
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank6.svg",
+   "bytes": 2297
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank7.svg",
+   "bytes": 1289
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank8.svg",
+   "bytes": 2754
+  },
+  {
+   "path": "image%20assets/numbers/top10_rank9.svg",
+   "bytes": 2323
+  },
+  {
+   "path": "image%20assets/recaps/recap%201.png",
+   "bytes": 318933
+  },
+  {
+   "path": "image%20assets/recaps/recap%202.png",
+   "bytes": 225967
+  },
+  {
+   "path": "image%20assets/recaps/recap%203.png",
+   "bytes": 198593
+  },
+  {
+   "path": "image%20assets/recaps/recap%204.png",
+   "bytes": 255916
+  },
+  {
+   "path": "image%20assets/recaps/recap%205.png",
+   "bytes": 311291
+  },
+  {
+   "path": "image%20assets/recaps/recap%206.png",
+   "bytes": 313137
+  },
+  {
+   "path": "image%20assets/recaps/recap%207.png",
+   "bytes": 252907
+  },
+  {
+   "path": "image%20assets/recaps/recap%208.png",
+   "bytes": 342572
+  },
+  {
+   "path": "image%20assets/recaps/recap%209.png",
+   "bytes": 352256
+  },
+  {
+   "path": "image%20assets/search-bg.png",
+   "bytes": 1486179
+  },
+  {
+   "path": "image%20assets/short-form/In-game/01.png",
+   "bytes": 459078
+  },
+  {
+   "path": "image%20assets/short-form/In-game/02.png",
+   "bytes": 847074
+  },
+  {
+   "path": "image%20assets/short-form/In-game/03.png",
+   "bytes": 854639
+  },
+  {
+   "path": "image%20assets/short-form/In-studio/01.png",
+   "bytes": 672808
+  },
+  {
+   "path": "image%20assets/short-form/In-studio/02.png",
+   "bytes": 868666
+  },
+  {
+   "path": "image%20assets/short-form/In-studio/03.png",
+   "bytes": 1021498
+  },
+  {
+   "path": "image%20assets/shows/01.png",
+   "bytes": 158947
+  },
+  {
+   "path": "image%20assets/shows/02.png",
+   "bytes": 139992
+  },
+  {
+   "path": "image%20assets/shows/03.png",
+   "bytes": 158824
+  },
+  {
+   "path": "image%20assets/shows/04.png",
+   "bytes": 146399
+  },
+  {
+   "path": "image%20assets/shows/05.png",
+   "bytes": 160806
+  },
+  {
+   "path": "image%20assets/shows/07.png",
+   "bytes": 180256
+  },
+  {
+   "path": "image%20assets/shows/08.png",
+   "bytes": 184477
+  },
+  {
+   "path": "image%20assets/shows/09.png",
+   "bytes": 134789
+  },
+  {
+   "path": "image%20assets/shows/10.png",
+   "bytes": 113150
+  },
+  {
+   "path": "image%20assets/shows/11.png",
+   "bytes": 119258
+  },
+  {
+   "path": "image%20assets/shows/116044175_regional_series_16_9_1105.png",
+   "bytes": 32538
+  },
+  {
+   "path": "image%20assets/shows/12.png",
+   "bytes": 137134
+  },
+  {
+   "path": "image%20assets/shows/13.png",
+   "bytes": 135579
+  },
+  {
+   "path": "image%20assets/shows/14.png",
+   "bytes": 144000
+  },
+  {
+   "path": "image%20assets/shows/15.png",
+   "bytes": 126703
+  },
+  {
+   "path": "image%20assets/shows/16.png",
+   "bytes": 175402
+  },
+  {
+   "path": "image%20assets/shows/17.png",
+   "bytes": 120859
+  },
+  {
+   "path": "image%20assets/shows/18.png",
+   "bytes": 159448
+  },
+  {
+   "path": "image%20assets/shows/19.png",
+   "bytes": 87071
+  },
+  {
+   "path": "image%20assets/shows/20.png",
+   "bytes": 153518
+  },
+  {
+   "path": "image%20assets/shows/21.png",
+   "bytes": 124124
+  },
+  {
+   "path": "image%20assets/shows/22.png",
+   "bytes": 185898
+  },
+  {
+   "path": "image%20assets/shows/23.png",
+   "bytes": 150415
+  },
+  {
+   "path": "image%20assets/shows/24.png",
+   "bytes": 88853
+  },
+  {
+   "path": "image%20assets/shows/25.png",
+   "bytes": 143103
+  },
+  {
+   "path": "image%20assets/shows/26.png",
+   "bytes": 206281
+  },
+  {
+   "path": "image%20assets/shows/27.png",
+   "bytes": 79442
+  },
+  {
+   "path": "image%20assets/shows/28.png",
+   "bytes": 198516
+  },
+  {
+   "path": "image%20assets/shows/29.png",
+   "bytes": 203461
+  },
+  {
+   "path": "image%20assets/shows/30.png",
+   "bytes": 170891
+  },
+  {
+   "path": "image%20assets/shows/31.png",
+   "bytes": 170617
+  },
+  {
+   "path": "image%20assets/shows/32.png",
+   "bytes": 172798
+  },
+  {
+   "path": "image%20assets/shows/33.png",
+   "bytes": 106803
+  },
+  {
+   "path": "image%20assets/shows/34.png",
+   "bytes": 154693
+  },
+  {
+   "path": "image%20assets/shows/35.png",
+   "bytes": 120906
+  },
+  {
+   "path": "image%20assets/shows/abbot%20elementary.png",
+   "bytes": 1603420
+  },
+  {
+   "path": "image%20assets/shows/greys.jpg",
+   "bytes": 22493
+  },
+  {
+   "path": "image%20assets/shows/greys1.jpg",
+   "bytes": 551721
+  },
+  {
+   "path": "image%20assets/shows/greys2.jpg",
+   "bytes": 660347
+  },
+  {
+   "path": "image%20assets/shows/greys3.jpg",
+   "bytes": 349770
+  },
+  {
+   "path": "image%20assets/shows/jimmy%20kimmel.jpeg",
+   "bytes": 15653
+  },
+  {
+   "path": "image%20assets/shows/latenight.jpeg",
+   "bytes": 34176
+  },
+  {
+   "path": "image%20assets/shows/lateshow.jpeg",
+   "bytes": 27242
+  },
+  {
+   "path": "image%20assets/shows/law%26ordersvu.png",
+   "bytes": 437783
+  },
+  {
+   "path": "image%20assets/shows/ncis.png",
+   "bytes": 639795
+  },
+  {
+   "path": "image%20assets/shows/p10077400_b_h8_ce.jpg",
+   "bytes": 47157
+  },
+  {
+   "path": "image%20assets/shows/p10077400_b_v12_cd.jpg",
+   "bytes": 30420
+  },
+  {
+   "path": "image%20assets/shows/p11770123_b_h8_bh.jpg",
+   "bytes": 20847
+  },
+  {
+   "path": "image%20assets/shows/p1271619_e_h10_ac.jpg",
+   "bytes": 63439
+  },
+  {
+   "path": "image%20assets/shows/p1271675_e_h10_ac.jpg",
+   "bytes": 46662
+  },
+  {
+   "path": "image%20assets/shows/p16030422_b_h8_al.jpg",
+   "bytes": 26234
+  },
+  {
+   "path": "image%20assets/shows/p16030422_b_v12_ak%20%281%29.jpg",
+   "bytes": 31177
+  },
+  {
+   "path": "image%20assets/shows/p183890_b_v12_ax.jpg",
+   "bytes": 71436
+  },
+  {
+   "path": "image%20assets/shows/p183893_b_h10_ao.jpg",
+   "bytes": 68894
+  },
+  {
+   "path": "image%20assets/shows/p184483_b_h10_av.jpg",
+   "bytes": 50161
+  },
+  {
+   "path": "image%20assets/shows/p184930_b_v12_ay.jpg",
+   "bytes": 60764
+  },
+  {
+   "path": "image%20assets/shows/p18537710_b_v12_aj.jpg",
+   "bytes": 120461
+  },
+  {
+   "path": "image%20assets/shows/p185554_b_v11_az.jpg",
+   "bytes": 108356
+  },
+  {
+   "path": "image%20assets/shows/p186003_b_v12_ah.jpg",
+   "bytes": 11801
+  },
+  {
+   "path": "image%20assets/shows/p187348_b_v12_by.jpg",
+   "bytes": 109112
+  },
+  {
+   "path": "image%20assets/shows/p187511_b_v12_ax%20%281%29.jpg",
+   "bytes": 114914
+  },
+  {
+   "path": "image%20assets/shows/p19292277_b_v12_ac.jpg",
+   "bytes": 33355
+  },
+  {
+   "path": "image%20assets/shows/p19292303_b_v12_ab.jpg",
+   "bytes": 36533
+  },
+  {
+   "path": "image%20assets/shows/p20001974_b_v12_as.jpg",
+   "bytes": 283621
+  },
+  {
+   "path": "image%20assets/shows/p20641302_b_h10_af.jpg",
+   "bytes": 7343
+  },
+  {
+   "path": "image%20assets/shows/p23199865_b_v12_ac.jpg",
+   "bytes": 106083
+  },
+  {
+   "path": "image%20assets/shows/p23455586_b_v12_ao.jpg",
+   "bytes": 30376
+  },
+  {
+   "path": "image%20assets/shows/p23652268_b_v12_ba.jpg",
+   "bytes": 37021
+  },
+  {
+   "path": "image%20assets/shows/p24472079_b_h8_ah.jpg",
+   "bytes": 13298
+  },
+  {
+   "path": "image%20assets/shows/p24472079_b_v12_ah.jpg",
+   "bytes": 10917
+  },
+  {
+   "path": "image%20assets/shows/p24472079_i_h8_ad.jpg",
+   "bytes": 52701
+  },
+  {
+   "path": "image%20assets/shows/p25167965_b_h8_aa.jpg",
+   "bytes": 16283
+  },
+  {
+   "path": "image%20assets/shows/p26467713_b_v12_ag.jpg",
+   "bytes": 15804
+  },
+  {
+   "path": "image%20assets/shows/p26467713_b_v12_aq.jpg",
+   "bytes": 74244
+  },
+  {
+   "path": "image%20assets/shows/p274928_b_v12_aa.jpg",
+   "bytes": 14103
+  },
+  {
+   "path": "image%20assets/shows/p30194083_b_h8_af.jpg",
+   "bytes": 15582
+  },
+  {
+   "path": "image%20assets/shows/p30219830_b_h8_ah.jpg",
+   "bytes": 26793
+  },
+  {
+   "path": "image%20assets/shows/p31616310_b_h8_ae.jpg",
+   "bytes": 22655
+  },
+  {
+   "path": "image%20assets/shows/p31616310_b_v12_ae.jpg",
+   "bytes": 54508
+  },
+  {
+   "path": "image%20assets/shows/p32898230_b_v12_ab.jpg",
+   "bytes": 73640
+  },
+  {
+   "path": "image%20assets/shows/p32898304_b_v12_ab.jpg",
+   "bytes": 120297
+  },
+  {
+   "path": "image%20assets/shows/p34150509_e_h10_aa.jpg",
+   "bytes": 37350
+  },
+  {
+   "path": "image%20assets/shows/p34199829_e_h10_aa.jpg",
+   "bytes": 33904
+  },
+  {
+   "path": "image%20assets/shows/p34208542_e_h10_aa.jpg",
+   "bytes": 91474
+  },
+  {
+   "path": "image%20assets/shows/p34227545_e_h10_aa.jpg",
+   "bytes": 52245
+  },
+  {
+   "path": "image%20assets/shows/p34307315_e_h10_aa.jpg",
+   "bytes": 27867
+  },
+  {
+   "path": "image%20assets/shows/p8449661_b_v12_ax.jpg",
+   "bytes": 21334
+  },
+  {
+   "path": "image%20assets/shows/p9257455_b_v12_bi.jpg",
+   "bytes": 91416
+  },
+  {
+   "path": "image%20assets/shows/scrubs.png",
+   "bytes": 930790
+  },
+  {
+   "path": "image%20assets/shows/the%20voice.png",
+   "bytes": 1016750
+  },
+  {
+   "path": "image%20assets/shows/tonightshow.jpeg",
+   "bytes": 41429
+  },
+  {
+   "path": "image%20assets/sports/README.txt",
+   "bytes": 676
+  },
+  {
+   "path": "image%20assets/sports/moments/nfl-1.png",
+   "bytes": 1156040
+  },
+  {
+   "path": "image%20assets/sports/moments/nfl-2.png",
+   "bytes": 1030496
+  },
+  {
+   "path": "image%20assets/sports/moments/nfl-3.png",
+   "bytes": 958680
+  },
+  {
+   "path": "image%20assets/sports/moments/nfl-4.png",
+   "bytes": 1067784
+  },
+  {
+   "path": "image%20assets/sports/moments/nfl-5.png",
+   "bytes": 875314
+  },
+  {
+   "path": "image%20assets/sports/moments/patriots-1.png",
+   "bytes": 1339757
+  },
+  {
+   "path": "image%20assets/sports/moments/patriots-2.png",
+   "bytes": 1339757
+  },
+  {
+   "path": "image%20assets/sports/moments/patriots-3.png",
+   "bytes": 1339757
+  },
+  {
+   "path": "image%20assets/sports/moments/patriots-4.png",
+   "bytes": 1339757
+  },
+  {
+   "path": "image%20assets/sports/moments/patriots-5.png",
+   "bytes": 1339757
+  },
+  {
+   "path": "image%20assets/sports/networks/hq-spotlight.png",
+   "bytes": 3825
+  },
+  {
+   "path": "image%20assets/sports/networks/nfl-insiders.png",
+   "bytes": 4567
+  },
+  {
+   "path": "image%20assets/sports/networks/sportscenter.png",
+   "bytes": 2402
+  },
+  {
+   "path": "image%20assets/sports/news/nfl-1.png",
+   "bytes": 452333
+  },
+  {
+   "path": "image%20assets/sports/news/nfl-2.png",
+   "bytes": 460515
+  },
+  {
+   "path": "image%20assets/sports/news/nfl-3.png",
+   "bytes": 429217
+  },
+  {
+   "path": "image%20assets/sports/news/nfl-4.png",
+   "bytes": 413109
+  },
+  {
+   "path": "image%20assets/sports/news/patriots-1.png",
+   "bytes": 526611
+  },
+  {
+   "path": "image%20assets/sports/news/patriots-2.png",
+   "bytes": 533628
+  },
+  {
+   "path": "image%20assets/sports/news/patriots-3.png",
+   "bytes": 493265
+  },
+  {
+   "path": "image%20assets/sports/slate%20%281%29.png",
+   "bytes": 30391
+  },
+  {
+   "path": "image%20assets/sports/slate%20%282%29.png",
+   "bytes": 10784
+  },
+  {
+   "path": "image%20assets/sports/slate%20%283%29.png",
+   "bytes": 16395
+  },
+  {
+   "path": "image%20assets/sports/slate%20%284%29.png",
+   "bytes": 28194
+  },
+  {
+   "path": "image%20assets/sports/slate%20%285%29.png",
+   "bytes": 35252
+  },
+  {
+   "path": "image%20assets/sports/slate.png",
+   "bytes": 31186
+  },
+  {
+   "path": "image%20assets/sports/teams/athletics.png",
+   "bytes": 137051
+  },
+  {
+   "path": "image%20assets/sports/teams/broncos.png",
+   "bytes": 5863
+  },
+  {
+   "path": "image%20assets/sports/teams/chiefs.png",
+   "bytes": 6373
+  },
+  {
+   "path": "image%20assets/sports/teams/eagles.png",
+   "bytes": 10759
+  },
+  {
+   "path": "image%20assets/sports/teams/giants.png",
+   "bytes": 2988
+  },
+  {
+   "path": "image%20assets/sports/teams/jets.png",
+   "bytes": 12897
+  },
+  {
+   "path": "image%20assets/sports/teams/panthers.png",
+   "bytes": 5071
+  },
+  {
+   "path": "image%20assets/sports/teams/patriots.png",
+   "bytes": 4235
+  },
+  {
+   "path": "image%20assets/sports/teams/phi.png",
+   "bytes": 10759
+  },
+  {
+   "path": "image%20assets/sports/teams/rams.png",
+   "bytes": 9437
+  },
+  {
+   "path": "image%20assets/sports/teams/saints.png",
+   "bytes": 7844
+  },
+  {
+   "path": "image%20assets/sports/teams/vikings.png",
+   "bytes": 10672
+  },
+  {
+   "path": "image%20assets/sports/teams/yankees.png",
+   "bytes": 155832
+  },
+  {
+   "path": "image%20assets/tiles/phi-bears.png",
+   "bytes": 40588
+  },
+  {
+   "path": "image%20assets/tiles/rang-bruins.png",
+   "bytes": 35967
+  },
+  {
+   "path": "image%20assets/tiles/skyfall.png",
+   "bytes": 66834
+  },
+  {
+   "path": "image%20assets/tiles/swiss-col.png",
+   "bytes": 25395
+  },
+  {
+   "path": "image%20assets/tiles/yourhonor.png",
+   "bytes": 66054
+  },
+  {
+   "path": "image%20assets/ubereats.png",
+   "bytes": 84730
+  },
+  {
+   "path": "image%20assets/voice/README.txt",
+   "bytes": 295
+  },
+  {
+   "path": "image%20assets/voice/ask-gradient.png",
+   "bytes": 3648430
+  },
+  {
+   "path": "image%20assets/voice/askfubo-bg.png",
+   "bytes": 4801110
+  },
+  {
+   "path": "image%20assets/voice/bg.png",
+   "bytes": 1487012
+  },
+  {
+   "path": "prototype%20templates/components/COMPONENTS.md",
+   "bytes": 11121
+  },
+  {
+   "path": "prototype%20templates/components/README.md",
+   "bytes": 1287
+  },
+  {
+   "path": "prototype%20templates/components/ctv/SPEC.md",
+   "bytes": 5085
+  },
+  {
+   "path": "prototype%20templates/components/ctv/build.py",
+   "bytes": 17142
+  },
+  {
+   "path": "prototype%20templates/components/ctv/components.css",
+   "bytes": 43411
+  },
+  {
+   "path": "prototype%20templates/components/ctv/components.next.css",
+   "bytes": 43411
+  },
+  {
+   "path": "prototype%20templates/components/ctv/icons.svg",
+   "bytes": 19209
+  },
+  {
+   "path": "prototype%20templates/components/ctv/layout.css",
+   "bytes": 364
+  },
+  {
+   "path": "prototype%20templates/components/ctv/navbar-1080.css",
+   "bytes": 4018
+  },
+  {
+   "path": "prototype%20templates/components/ctv/navbar-focus.js",
+   "bytes": 892
+  },
+  {
+   "path": "prototype%20templates/components/ctv/navbar.css",
+   "bytes": 5443
+  },
+  {
+   "path": "prototype%20templates/components/ctv/navbar.html",
+   "bytes": 23553
+  },
+  {
+   "path": "prototype%20templates/components/ctv/navbar.js",
+   "bytes": 3687
+  },
+  {
+   "path": "prototype%20templates/components/ctv/player.css",
+   "bytes": 9100
+  },
+  {
+   "path": "prototype%20templates/components/ctv/player.html",
+   "bytes": 19064
+  },
+  {
+   "path": "prototype%20templates/components/ctv/player.js",
+   "bytes": 10508
+  },
+  {
+   "path": "prototype%20templates/components/fubo-ctv-components.css",
+   "bytes": 15889
+  },
+  {
+   "path": "prototype%20templates/components/fubo-ctv-nav-demo.html",
+   "bytes": 38183
+  },
+  {
+   "path": "prototype%20templates/components/fubo-ctv-nav.js",
+   "bytes": 36278
+  },
+  {
+   "path": "prototype%20templates/components/fubo-ctv-player-demo.html",
+   "bytes": 39566
+  },
+  {
+   "path": "prototype%20templates/components/mobile/SPEC.md",
+   "bytes": 17188
+  },
+  {
+   "path": "prototype%20templates/components/mobile/build.py",
+   "bytes": 52346
+  },
+  {
+   "path": "prototype%20templates/components/mobile/components.css",
+   "bytes": 47224
+  },
+  {
+   "path": "prototype%20templates/components/mobile/components.js",
+   "bytes": 10542
+  },
+  {
+   "path": "prototype%20templates/components/mobile/icons.svg",
+   "bytes": 28072
+  },
+  {
+   "path": "prototype%20templates/components/mobile/snippets.html",
+   "bytes": 4754
+  },
+  {
+   "path": "prototype%20templates/components/mobile/tokens.css",
+   "bytes": 25036
+  },
+  {
+   "path": "prototype%20templates/components/specimens/ctv.html",
+   "bytes": 861022
+  },
+  {
+   "path": "prototype%20templates/components/specimens/mobile.html",
+   "bytes": 623102
+  },
+  {
+   "path": "prototype%20templates/components/specimens/web.html",
+   "bytes": 833322
+  },
+  {
+   "path": "prototype%20templates/components/web/SPEC.md",
+   "bytes": 3649
+  },
+  {
+   "path": "prototype%20templates/components/web/build.py",
+   "bytes": 14996
+  },
+  {
+   "path": "prototype%20templates/components/web/components.css",
+   "bytes": 33093
+  },
+  {
+   "path": "prototype%20templates/components/web/icons.svg",
+   "bytes": 12978
+  },
+  {
+   "path": "prototype%20templates/mobile/MOBILE.md",
+   "bytes": 3708
+  },
+  {
+   "path": "prototype%20templates/mobile/fubo-home-mobile.html",
+   "bytes": 321227
+  },
+  {
+   "path": "reference%20screenshots/Mobile%20-%20Guide.png",
+   "bytes": 51437
+  },
+  {
+   "path": "reference%20screenshots/Mobile%20-%20Reorder%20Channel.png",
+   "bytes": 18578
+  },
+  {
+   "path": "reference%20screenshots/Mobile%20Profile%20-%20Avatars.png",
+   "bytes": 81502
+  },
+  {
+   "path": "reference%20screenshots/Mobile%20Profile%20-%20Edit.png",
+   "bytes": 21541
+  },
+  {
+   "path": "reference%20screenshots/Mobile%20Profile%20-%20Who%27s%20watching.png",
+   "bytes": 24040
+  },
+  {
+   "path": "reference%20screenshots/TV%20-%20Edit%20Profile.png",
+   "bytes": 48431
+  },
+  {
+   "path": "reference%20screenshots/TV%20-%20Select%20Avatar.png",
+   "bytes": 177715
+  },
+  {
+   "path": "reference%20screenshots/TV%20-%20Who%27s%20Watching.png",
+   "bytes": 80171
+  },
+  {
+   "path": "reference%20screenshots/Web%20-%20Avatar%20Selection.png",
+   "bytes": 159178
+  },
+  {
+   "path": "reference%20screenshots/Web%20-%20Edit%20Profile.png",
+   "bytes": 37460
+  },
+  {
+   "path": "reference%20screenshots/Web%20-%20Who%27s%20Watching.png",
+   "bytes": 59988
+  },
+  {
+   "path": "reference%20screenshots/ctv-content-detail-sidepanel.jpg",
+   "bytes": 71717
+  },
+  {
+   "path": "reference%20screenshots/ctv-content-detail-similar.jpg",
+   "bytes": 136793
+  },
+  {
+   "path": "reference%20screenshots/ctv-content-detail.jpg",
+   "bytes": 78097
+  },
+  {
+   "path": "reference%20screenshots/ctv-guide-skeleton.jpg",
+   "bytes": 31823
+  },
+  {
+   "path": "reference%20screenshots/ctv-guide.jpg",
+   "bytes": 99780
+  },
+  {
+   "path": "reference%20screenshots/ctv-home-clips.jpg",
+   "bytes": 134295
+  },
+  {
+   "path": "reference%20screenshots/ctv-home-hero.jpg",
+   "bytes": 117506
+  },
+  {
+   "path": "reference%20screenshots/ctv-home-nav-open.png",
+   "bytes": 1017818
+  },
+  {
+   "path": "reference%20screenshots/ctv-home-skeleton.jpg",
+   "bytes": 17399
+  },
+  {
+   "path": "reference%20screenshots/ctv-home-sports-row.jpg",
+   "bytes": 62344
+  },
+  {
+   "path": "reference%20screenshots/ctv-home.png",
+   "bytes": 4468631
+  },
+  {
+   "path": "reference%20screenshots/ctv-movies-live.jpg",
+   "bytes": 137233
+  },
+  {
+   "path": "reference%20screenshots/ctv-movies-recommended.jpg",
+   "bytes": 161711
+  },
+  {
+   "path": "reference%20screenshots/ctv-movies-top10.jpg",
+   "bytes": 119421
+  },
+  {
+   "path": "reference%20screenshots/ctv-my-stuff-continue-watching.jpg",
+   "bytes": 94058
+  },
+  {
+   "path": "reference%20screenshots/ctv-my-stuff-recordings.jpg",
+   "bytes": 89895
+  },
+  {
+   "path": "reference%20screenshots/ctv-my-stuff-team-news.jpg",
+   "bytes": 102943
+  },
+  {
+   "path": "reference%20screenshots/ctv-player-controls.jpg",
+   "bytes": 31763
+  },
+  {
+   "path": "reference%20screenshots/ctv-player-guide-sidebar.jpg",
+   "bytes": 62191
+  },
+  {
+   "path": "reference%20screenshots/ctv-player-start-over.jpg",
+   "bytes": 32680
+  },
+  {
+   "path": "reference%20screenshots/ctv-search.jpg",
+   "bytes": 70531
+  },
+  {
+   "path": "reference%20screenshots/ctv-shows-hub.jpg",
+   "bytes": 118851
+  },
+  {
+   "path": "reference%20screenshots/ctv-sports-football-leagues.jpg",
+   "bytes": 96278
+  },
+  {
+   "path": "reference%20screenshots/ctv-sports-football-subpage.jpg",
+   "bytes": 73700
+  },
+  {
+   "path": "reference%20screenshots/ctv-sports-hub-live.jpg",
+   "bytes": 100000
+  },
+  {
+   "path": "reference%20screenshots/ctv-sports-hub-popular.jpg",
+   "bytes": 98283
+  },
+  {
+   "path": "reference%20screenshots/mobile-home.png",
+   "bytes": 901144
+  },
+  {
+   "path": "reference%20screenshots/web-home.jpg",
+   "bytes": 1529041
+  },
+  {
+   "path": "video%20assets/README.txt",
+   "bytes": 1122
+  },
+  {
+   "path": "video%20assets/bettercallsaul.mp4",
+   "bytes": 463032
+  },
+  {
+   "path": "video%20assets/billions.mp4",
+   "bytes": 1126147
+  },
+  {
+   "path": "video%20assets/bruins.mp4",
+   "bytes": 3660039
+  },
+  {
+   "path": "video%20assets/colombia.mp4",
+   "bytes": 5124569
+  },
+  {
+   "path": "video%20assets/digger.mp4",
+   "bytes": 3339347
+  },
+  {
+   "path": "video%20assets/eagles.mp4",
+   "bytes": 4638879
+  },
+  {
+   "path": "video%20assets/everythingeverywhereallatonce.mp4",
+   "bytes": 1785165
+  },
+  {
+   "path": "video%20assets/friends.mp4",
+   "bytes": 1672296
+  },
+  {
+   "path": "video%20assets/gonegirl.mp4",
+   "bytes": 630237
+  },
+  {
+   "path": "video%20assets/joker.mp4",
+   "bytes": 848588
+  },
+  {
+   "path": "video%20assets/jumanji.mp4",
+   "bytes": 1061443
+  },
+  {
+   "path": "video%20assets/mlbnow.mp4",
+   "bytes": 1705403
+  },
+  {
+   "path": "video%20assets/ncis.mp4",
+   "bytes": 526381
+  },
+  {
+   "path": "video%20assets/pulpfiction.mp4",
+   "bytes": 908071
+  },
+  {
+   "path": "video%20assets/skyfall.mp4",
+   "bytes": 809456
+  },
+  {
+   "path": "video%20assets/snowfall.mp4",
+   "bytes": 1408498
+  },
+  {
+   "path": "video%20assets/thegoodplace.mp4",
+   "bytes": 1306892
+  },
+  {
+   "path": "video%20assets/thewalkingdead.mp4",
+   "bytes": 1863625
+  },
+  {
+   "path": "video%20assets/yourhonor.mp4",
+   "bytes": 1018243
+  }
+ ]
+}

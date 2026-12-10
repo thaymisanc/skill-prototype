@@ -1,0 +1,537 @@
+/* =====================================================================
+   FUBO MOBILE COMPONENT LIBRARY  (prefix fm-)   -- Compact 360 wide, touch
+   Source of truth: Figma "Mobile Components" (WewMSKh4kCy51T2vXWASTj).
+   Values: MEASURED from Figma (get_design_context) unless SPEC.md says
+   DERIVED / ASSUMED. Tokens: Mobile theme, see tokens.css (--mbl-*).
+   Dark UI only. App background #080a13. No hover: use :active or .is-pressed.
+   Strokes in Figma are INSIDE the frame and do not change hug size, so every
+   border below is an inset box-shadow (the box does not grow).
+   Fonts: FT Regola Neue 400/600/700 (embed), Barlow Condensed 700 (scorebug digits only).
+   ===================================================================== */
+:root {
+  --fm-font: "FT Regola Neue", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fm-font-cond: "Barlow Condensed", "FT Regola Neue", sans-serif;
+
+  --fm-app-bg: #080a13;            /* bg/view-backdrop/solid */
+  --fm-neutral-darkest: #06070a;   /* Tag Group fill (Figma neutral-darkest) */
+  --fm-neutral-darker: #161822;
+  --fm-neutral-dark: #1d1f2a;
+  --fm-neutral-medium-dark: #242733;
+  --fm-neutral-medium: #414455;
+  --fm-neutral-light: #c8ccdf;
+  --fm-neutral-lighter: #e1e3ef;
+  --fm-neutral-lightest: #fafbff;
+
+  --fm-text: #fafbff;              /* text/normal */
+  --fm-text-subtle: #c8ccdf;       /* text/subtle */
+  --fm-text-subtlest: #a2a7c0;     /* text/subtlest */
+  --fm-text-inverse: #080a13;      /* text/inverse */
+  --fm-text-disabled: rgba(255,255,255,.3);
+
+  --fm-live: #e03100;              /* semantic/live = semantic/brand-dark */
+  --fm-brand: #ff3a03;             /* semantic/brand-normal */
+  --fm-brand-pressed: #be2900;     /* Orange/070 */
+  --fm-blue: #0368ff;              /* blue-medium */
+  --fm-blue-light: #62aaff;
+  --fm-green: #42ca80;
+
+  --fm-white-o05: rgba(255,255,255,.05);
+  --fm-white-o10: rgba(255,255,255,.1);
+  --fm-white-o15: rgba(255,255,255,.15);
+  --fm-white-o30: rgba(255,255,255,.3);
+  --fm-black-o15: rgba(0,0,0,.15);
+  --fm-black-o30: rgba(0,0,0,.3);
+  --fm-scrim-lighter: rgba(0,0,0,.4);   /* bg/scrim/overlay/lighter */
+  --fm-scrim-medium: rgba(0,0,0,.6);    /* bg/scrim/overlay/medium */
+
+  /* Liquid-glass edge: Figma stacks OVERLAY/inner shadows; CSS has no blend modes
+     on shadows, so alphas are attenuated (carried over from the verified home template). */
+  --fm-glass-bg: rgba(51,51,51,.3);
+  --fm-glass-shadow:
+    inset 0 0 16px 0 rgba(242,242,242,.18),
+    inset 0 0 1px 1px rgba(153,153,153,.25),
+    inset -1px -1px 1px -.5px rgba(255,255,255,.55),
+    inset 1px 1px 1px -.5px rgba(255,255,255,.55),
+    inset -3px -3px .5px -3.5px rgba(255,255,255,.8),
+    inset 3px 3px .5px -3.5px rgba(255,255,255,.75),
+    0 1px 8px 0 rgba(0,0,0,.12),
+    0 0 2px 0 rgba(0,0,0,.1);
+}
+
+[class*="fm-"], [class*="fm-"]::before, [class*="fm-"]::after { box-sizing: border-box; }
+.fm-surface { background: var(--fm-app-bg); color: var(--fm-text); font-family: var(--fm-font); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+/* zero specificity so component classes always win */
+:where(button[class*="fm-"]) { font-family: var(--fm-font); margin: 0; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* ---------- ICONS (official SVG sprite, currentColor) ---------- */
+.fm-ic { width: 16px; height: 16px; flex: none; display: block; fill: currentColor; }
+.fm-ic--12 { width: 12px; height: 12px; }
+.fm-ic--20 { width: 20px; height: 20px; }
+.fm-ic--24 { width: 24px; height: 24px; }
+
+/* =====================================================================
+   BUTTON  (Figma 259:16571)  hierarchy x size x state
+   Normal 48 / SM 32, radius 24, Interactive-M 16 / Interactive-S 14 Semibold
+   ===================================================================== */
+.fm-btn {
+  --bg: var(--mbl-button-color-bg-primary-normal, #fafbff);  --bgp: var(--mbl-button-color-bg-primary-pressed, #e1e3ef);  --bgd: var(--mbl-button-color-bg-primary-disabled, rgba(255,255,255,.05));
+  --fg: var(--mbl-button-color-text-primary-normal, #080a13); --fgp: var(--mbl-button-color-text-primary-pressed, #080a13); --fgd: var(--mbl-button-color-text-primary-disabled, rgba(255,255,255,.3));
+  --bd: transparent; --bdw: 0px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 16px; border-radius: 24px; cursor: pointer; white-space: nowrap; user-select: none; -webkit-user-select: none;
+  background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 var(--bdw) var(--bd);
+  font: 600 16px/1.25 var(--fm-font); letter-spacing: .16px; text-align: center;
+  transition: background-color .12s ease, color .12s ease;
+}
+.fm-btn--sm { height: 32px; padding: 0 8px; gap: 4px; font-size: 14px; letter-spacing: .14px; }
+.fm-btn--secondary {
+  --bg: var(--mbl-button-color-bg-secondary-normal, rgba(0,0,0,.15)); --bgp: var(--mbl-button-color-bg-secondary-pressed, rgba(255,255,255,.05)); --bgd: var(--mbl-button-color-bg-secondary-disabled, rgba(0,0,0,.15));
+  --fg: var(--mbl-button-color-text-secondary-normal, #fafbff); --fgp: var(--mbl-button-color-text-secondary-pressed, #c8ccdf); --fgd: rgba(250,251,255,.3);
+  --bd: var(--mbl-button-color-border-secondary-normal, rgba(255,255,255,.1)); --bdw: 2px;
+}
+.fm-btn--tertiary {
+  --bg: transparent; --bgp: transparent; --bgd: transparent;
+  --fg: var(--mbl-button-color-text-tertiary-normal, #fafbff); --fgp: var(--mbl-button-color-text-tertiary-pressed, #c8ccdf); --fgd: var(--mbl-button-color-text-tertiary-disabled, rgba(255,255,255,.3));
+}
+.fm-btn--tertiary.fm-btn--sm { --fgp: #a2a7c0; }   /* Figma: SM tertiary pressed uses text/subtlest; token says subtle (see SPEC) */
+.fm-btn--branded {
+  --bg: var(--mbl-button-color-bg-branded-normal, #e03100); --bgp: var(--mbl-button-color-bg-branded-pressed, #be2900); --bgd: var(--mbl-button-color-bg-branded-disabled, rgba(255,255,255,.05));
+  --fg: var(--mbl-button-color-text-branded-normal, #fff); --fgp: var(--mbl-button-color-text-branded-pressed, #fff); --fgd: var(--mbl-button-color-text-branded-disabled, rgba(255,255,255,.3));
+}
+.fm-btn.is-pressed, .fm-btn:active { background: var(--bgp); color: var(--fgp); }
+.fm-btn.is-disabled, .fm-btn:disabled { background: var(--bgd); color: var(--fgd); pointer-events: none; cursor: default; }
+.fm-btn--block { display: flex; width: 100%; }
+
+/* =====================================================================
+   ICON BUTTON  (Figma 259:16673)  48x48 tap area
+   Normal: face 48, icon 24.  SM: face 32 inside the 48 tap area, icon 20.
+   ===================================================================== */
+.fm-icon-btn {
+  --bg: var(--mbl-icon-button-color-bg-primary-normal, #fafbff); --bgp: var(--mbl-icon-button-color-bg-primary-pressed, #e1e3ef); --bgd: var(--mbl-icon-button-color-bg-primary-disabled, rgba(255,255,255,.1));
+  --fg: var(--mbl-icon-button-color-icon-primary-normal, #080a13); --fgp: #080a13; --fgd: rgba(255,255,255,.3);
+  --bd: transparent; --bdw: 0px; --face: 48px;
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; padding: 0; border-radius: 500px; cursor: pointer; flex: none;
+}
+.fm-icon-btn__face {
+  width: var(--face); height: var(--face); border-radius: 500px; display: flex; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 var(--bdw) var(--bd);
+  transition: background-color .12s ease, color .12s ease;
+}
+.fm-icon-btn--sm { --face: 32px; }
+.fm-icon-btn--secondary {
+  --bg: var(--mbl-icon-button-color-bg-secondary-normal, rgba(0,0,0,.15)); --bgp: rgba(255,255,255,.05); --bgd: rgba(0,0,0,.15);
+  --fg: #fafbff; --fgp: #c8ccdf; --fgd: rgba(255,255,255,.3);
+  --bd: rgba(255,255,255,.1); --bdw: 2px;
+}
+.fm-icon-btn--secondary.fm-icon-btn--sm { --bgp: rgba(0,0,0,.15); --bdw: 1px; }  /* Figma: SM secondary keeps the same fill in every state, 1px stroke */
+.fm-icon-btn--tertiary { --bg: transparent; --bgp: transparent; --bgd: transparent; --fg: #fafbff; --fgp: #c8ccdf; --fgd: rgba(255,255,255,.3); }
+.fm-icon-btn--branded { --bg: var(--mbl-icon-button-color-bg-branded-normal, #e03100); --bgp: var(--mbl-icon-button-color-bg-branded-pressed, #be2900); --bgd: rgba(255,255,255,.1); --fg: #fff; --fgp: #fff; --fgd: rgba(255,255,255,.3); }
+.fm-icon-btn--primary.fm-icon-btn--sm { --bgp: #c8ccdf; }  /* Figma: SM primary pressed is neutral-light (Normal is neutral-lighter) */
+.fm-icon-btn.is-pressed .fm-icon-btn__face, .fm-icon-btn:active .fm-icon-btn__face { background: var(--bgp); color: var(--fgp); }
+.fm-icon-btn.is-disabled, .fm-icon-btn:disabled { pointer-events: none; cursor: default; }
+.fm-icon-btn.is-disabled .fm-icon-btn__face, .fm-icon-btn:disabled .fm-icon-btn__face { background: var(--bgd); color: var(--fgd); }
+.fm-icon-btn .fm-ic { width: 24px; height: 24px; }
+.fm-icon-btn--sm .fm-ic { width: 20px; height: 20px; }
+.fm-icon-btn--sm.is-disabled .fm-ic, .fm-icon-btn--sm:disabled .fm-ic { width: 16px; height: 16px; } /* Figma: disabled SM glyph is 16 */
+
+/* =====================================================================
+   INLINE BUTTON  (Figma 259:16935)  text button, radius 8, gap 4
+   ===================================================================== */
+.fm-inline-btn {
+  --fg: var(--mbl-inline-button-color-text-standard-normal, #fafbff); --fgp: var(--mbl-inline-button-color-text-standard-pressed, #c8ccdf); --fgd: rgba(255,255,255,.3);
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  padding: 0; background: transparent; color: var(--fg); font: 600 14px/1.25 var(--fm-font); letter-spacing: .14px;
+}
+.fm-inline-btn--md { font-size: 16px; letter-spacing: .16px; }
+.fm-inline-btn--branded { --fg: var(--mbl-inline-button-color-text-branded-normal, #ff3a03); --fgp: var(--mbl-inline-button-color-text-branded-pressed, #e03100); }
+.fm-inline-btn.is-pressed, .fm-inline-btn:active { color: var(--fgp); }
+.fm-inline-btn.is-disabled, .fm-inline-btn:disabled { color: var(--fgd); pointer-events: none; }
+
+/* =====================================================================
+   CHIP  (Filter 231:15929, Navigation 4280:16866, Group 231:15945)
+   h44, py12 px16, radius circle, stroke 2 (inside), backdrop blur
+   ===================================================================== */
+.fm-chip {
+  --bg: var(--mbl-chips-color-bg-filter-normal-normal, rgba(0,0,0,.15)); --bd: var(--mbl-chips-color-border-filter-normal-normal, rgba(255,255,255,.1)); --fg: var(--mbl-chips-color-text-filter-normal-normal, #c8ccdf);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; max-width: 216px;
+  height: 44px; padding: 0 16px; border-radius: 500px; cursor: pointer; white-space: nowrap;
+  background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 2px var(--bd);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font: 600 16px/1.25 var(--fm-font); letter-spacing: .16px; transition: background-color .12s ease, box-shadow .12s ease;
+}
+.fm-chip__label { overflow: hidden; text-overflow: ellipsis; }
+.fm-chip.is-selected { --bg: var(--mbl-chips-color-bg-filter-normal-selected, rgba(255,255,255,.15)); --bd: var(--mbl-chips-color-border-filter-normal-selected, rgba(255,255,255,.3)); --fg: #fafbff; }
+.fm-chip--feature { --bg: var(--mbl-chips-color-bg-filter-feature-normal, rgba(3,104,255,.15)); --bd: #0368ff; }
+.fm-chip--feature.is-selected { --bg: var(--mbl-chips-color-bg-filter-feature-selected, rgba(3,104,255,.3)); --bd: #0368ff; --fg: #fafbff; }
+.fm-chip--nav { --fg: #fafbff; }                     /* Navigation chips: text/normal, no selected state */
+.fm-chip__check { width: 16px; height: 16px; border-radius: 50%; background: #fafbff; color: #080a13; display: flex; align-items: center; justify-content: center; flex: none; }
+.fm-chip__check .fm-ic { width: 12px; height: 12px; }
+.fm-chip:active:not(.is-selected) { background: rgba(255,255,255,.08); }
+.fm-chips { display: flex; gap: 8px; align-items: flex-start; }
+.fm-chips--vertical { flex-direction: column; align-items: flex-start; }
+
+/* =====================================================================
+   TABS  (Figma 537:18455)  Bold 14 / h34 / selected 2px underline (vertical: left bar)
+   NOTE tokens mbl.tabs.* describe a pill style; Figma is the underline. See SPEC.
+   ===================================================================== */
+.fm-tabs { display: flex; gap: 8px; align-items: flex-start; }
+.fm-tabs--vertical { flex-direction: column; }
+.fm-tab { display: inline-flex; align-items: flex-start; height: 34px; padding: 8px 12px; background: transparent; color: var(--fm-text-subtlest);
+  font: 700 14px/1.25 var(--fm-font); letter-spacing: .14px; white-space: nowrap; cursor: pointer; }
+.fm-tab.is-selected { color: var(--fm-text); box-shadow: inset 0 -2px 0 0 #fafbff; }
+.fm-tabs--vertical .fm-tab.is-selected { box-shadow: inset 2px 0 0 0 #fafbff; }
+.fm-tab:active { color: var(--fm-text-subtle); }
+
+/* =====================================================================
+   BADGE  (Status 4224:16585, Notification 4224:17636, Tag Group 676:28976)
+   ===================================================================== */
+.fm-badge {
+  --bg: var(--mbl-badge-color-bg-primary-status, #e03100); --bd: var(--mbl-badge-color-border-primary-status, rgba(0,0,0,.3)); --fg: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 8px; border-radius: 16px; white-space: nowrap;
+  background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 1px var(--bd);
+  font: 700 10px/1.25 var(--fm-font); letter-spacing: .4px;
+}
+.fm-badge--secondary { --bg: var(--fm-scrim-lighter); --bd: var(--fm-white-o15); --fg: #fafbff; }
+.fm-badge--tertiary { --bg: #06070a; --bd: #fafbff; --fg: #fafbff; }          /* Tag Group (Figma marks it "Tertiary (Deprecating)") */
+.fm-badge--lg { min-height: 24px; font-size: 12px; letter-spacing: .24px; }
+.fm-badge .fm-ic { width: 12px; height: 12px; }
+.fm-badge--lg .fm-ic { width: 16px; height: 16px; }
+.fm-badge--lead { padding-left: 4px; }
+.fm-badge--trail { padding-right: 4px; }
+.fm-badge--icon { padding: 2px 4px; height: 20px; }
+.fm-badge--icon .fm-ic { width: 16px; height: 16px; }
+.fm-badge--lg.fm-badge--icon { height: 24px; }
+.fm-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--mbl-badge-color-bg-primary-notification, #e03100); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.fm-dot--sm { width: 8px; height: 8px; }
+.fm-dot--secondary { background: var(--mbl-badge-color-bg-secondary-notification, #62aaff); }
+.fm-tag-group { display: inline-flex; gap: 8px; align-items: flex-start; }
+
+/* =====================================================================
+   PROGRESS BAR  (Figma 537:17934)  XS 1 / SM 4 / LG 8, radius circle
+   Fill: live = #e03100, non-live + standard = #fafbff. Track: black-o30 (on light) / white-o15 (on dark)
+   ===================================================================== */
+.fm-progress { --p: 36.67%; position: relative; display: block; width: 100%; height: 4px; border-radius: 500px; overflow: hidden; background: var(--mbl-progress-bar-color-bg-track-normal, rgba(0,0,0,.3)); }
+.fm-progress > i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); background: #fafbff; }
+.fm-progress--xs { height: 1px; }
+.fm-progress--lg { height: 8px; }
+.fm-progress--on-dark { background: var(--mbl-progress-bar-color-bg-track-on-dark, rgba(255,255,255,.15)); }
+.fm-progress--live > i { background: var(--fm-live); }
+
+/* =====================================================================
+   AVATAR  (537:18054)  XS 48 hit / 24 image, S 48, M 96, L 144. Pressed = ring inside
+   PROFILE INDICATOR (537:18033)  Small: 48 hit + name 14 Bold; Large: 48 + name 16 Bold, gap 16
+   ===================================================================== */
+.fm-avatar { position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; }
+.fm-avatar__img { position: relative; display: block; width: 24px; height: 24px; border-radius: 500px; overflow: hidden; background: var(--fm-neutral-medium); }
+.fm-avatar__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fm-avatar--s .fm-avatar__img { width: 48px; height: 48px; }
+.fm-avatar--m { width: 96px; height: 96px; } .fm-avatar--m .fm-avatar__img { width: 96px; height: 96px; }
+.fm-avatar--l { width: 144px; height: 144px; } .fm-avatar--l .fm-avatar__img { width: 144px; height: 144px; }
+.fm-avatar__img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.fm-avatar.is-pressed .fm-avatar__img::after { box-shadow: inset 0 0 0 2px #fafbff; }
+.fm-avatar--s.is-pressed .fm-avatar__img::after, .fm-avatar--m.is-pressed .fm-avatar__img::after { box-shadow: inset 0 0 0 4px #fafbff; }
+.fm-avatar--l.is-pressed .fm-avatar__img::after { box-shadow: inset 0 0 0 6px #fafbff; }
+.fm-profile { display: inline-flex; align-items: center; justify-content: center; }
+.fm-profile__name { font: 700 14px/1.25 var(--fm-font); letter-spacing: .14px; color: var(--fm-text); white-space: nowrap; }
+.fm-profile--lg { gap: 16px; }
+.fm-profile--lg .fm-profile__name { font-size: 16px; letter-spacing: .16px; }
+
+/* =====================================================================
+   ACTION ITEM  (537:18603)  icon 24 + Label-S Bold 12. Bottom: w72 py12 gap4. Right: py16 gap4
+   ===================================================================== */
+.fm-action { display: inline-flex; align-items: center; justify-content: center; gap: 4px; color: var(--fm-text); cursor: pointer; font: 700 12px/1.25 var(--fm-font); letter-spacing: .24px; background: transparent; }
+.fm-action--bottom { flex-direction: column; width: 72px; padding: 12px 0; text-align: center; }
+.fm-action--right { padding: 16px 0; white-space: nowrap; }
+.fm-action.is-pressed, .fm-action:active { color: var(--mbl-action-items-color-text-label-pressed, #c8ccdf); }
+.fm-action-bar { display: flex; align-items: center; justify-content: space-around; gap: 8px; padding: 0 16px; width: 360px; }
+
+/* =====================================================================
+   APP BAR  (Figma 259:17182)  360x56. showBg = solid #080a13 (bg/view-backdrop/solid)
+   ===================================================================== */
+.fm-appbar { position: relative; display: flex; align-items: center; width: 360px; height: 56px; color: var(--fm-text); background: var(--fm-app-bg); }
+.fm-appbar--clear { background: transparent; }
+.fm-appbar > * { position: relative; }
+.fm-appbar--normal { justify-content: space-between; padding: 0 16px; gap: 12px; }
+.fm-appbar__title { flex: 1 1 0; min-width: 1px; font: 600 20px/1.25 var(--fm-font); color: var(--fm-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-appbar__row { display: flex; align-items: center; justify-content: flex-end; flex: none; }
+.fm-appbar--sub { justify-content: space-between; padding-right: 16px; }
+.fm-appbar--sub .fm-appbar__lead { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 1px; }
+.fm-appbar--sub .fm-appbar__title { flex: none; width: auto; }
+.fm-appbar--search { gap: 8px; padding-right: 0; }
+.fm-appbar__field { flex: 1 1 0; min-width: 1px; position: relative; display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 8px; background: var(--fm-white-o10); color: var(--fm-text-subtlest); }
+.fm-appbar__field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; padding: 0; margin: 0; color: var(--fm-text); font: 400 16px/1.25 var(--fm-font); letter-spacing: .16px; }
+.fm-appbar__field input::placeholder { color: var(--fm-text-subtlest); }
+.fm-appbar__field .fm-icon-btn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+.fm-appbar__avatar { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; }
+.fm-appbar__avatar span { width: 24px; height: 24px; border-radius: 50%; overflow: hidden; display: block; }
+.fm-appbar__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* iOS liquid-glass action pill (4385:17080): h35, pl12 pr4 py6, gap12 */
+.fm-glass-pill { display: inline-flex; align-items: center; gap: 12px; height: 35px; padding: 6px 4px 6px 12px; border-radius: 1000px; background: var(--fm-glass-bg); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: var(--fm-glass-shadow); color: var(--fm-text); }
+.fm-glass-pill .fm-ic { width: 22px; height: 22px; }
+.fm-glass-pill__avatar { width: 33px; height: 33px; display: flex; align-items: center; justify-content: center; }
+.fm-glass-pill__avatar span { width: 27px; height: 27px; border-radius: 50%; overflow: hidden; display: block; }
+.fm-glass-pill__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* =====================================================================
+   MAIN NAVIGATION  (Figma 4455:52231 Compact iOS)  glass pill 296x62, p4, gap 24
+   Item hugs 48 (selected = 72 plate). Icon 24 + Label-XS 10 Regular, gap 0.
+   Selected = filled icon variant + plate. Figma blur: bg 6 / plate 3 (= Figma radius 12 / 6).
+   ===================================================================== */
+.fm-tabbar { display: inline-flex; align-items: center; gap: 24px; height: 62px; padding: 4px; border-radius: 60px; background: var(--fm-glass-bg); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: var(--fm-glass-shadow); }
+.fm-tabbar__item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; flex: none; width: 48px; height: 54px; border-radius: 27px; color: var(--fm-text-subtlest); cursor: pointer; font: 400 10px/1.25 var(--fm-font); letter-spacing: .4px; text-align: center; white-space: nowrap; }
+.fm-tabbar__item .fm-ic { width: 24px; height: 24px; }
+.fm-tabbar__item.is-selected { width: 72px; color: var(--fm-text);
+  background: rgba(255,255,255,.04) linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,.03));
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  box-shadow: inset .25px .5px .5px .25px rgba(255,255,255,.22), inset -.2px -.5px .15px .5px rgba(255,255,255,.05), 0 4px 80px 0 rgba(0,0,0,.2); }
+.fm-tabbar__item:active:not(.is-selected) { color: var(--fm-text-subtle); }
+.fm-tabbar--wide { gap: 4px; width: 308px; justify-content: space-between; }   /* geometry used by the home prototype / item component (72 wide) */
+.fm-tabbar--wide .fm-tabbar__item { width: 72px; }
+.fm-tabbar--uniform .fm-tabbar__item { color: var(--fm-text); }              /* "all items #fafbff" team decision (home prototype) */
+.fm-tabbar-wrap { display: flex; justify-content: center; width: 360px; }
+.fm-scrim-bottom { position: relative; height: 122px; pointer-events: none; }
+
+/* =====================================================================
+   BOTTOM SHEET  (Figma 280:38624)  bg #161822, radius 16 top, pad 48/16/32, grabber 48x4
+   ===================================================================== */
+.fm-sheet-host { position: relative; width: 360px; overflow: hidden; background: var(--fm-app-bg); }
+.fm-scrim { position: absolute; inset: 0; background: var(--fm-scrim-medium); opacity: 1; transition: opacity .25s ease; }   /* .Scrim 346:53038 = bg/scrim/overlay/medium */
+.fm-sheet-host.is-closed .fm-scrim { opacity: 0; pointer-events: none; }
+.fm-sheet { position: relative; display: flex; flex-direction: column; align-items: center; width: 360px; padding: 48px 16px 32px; overflow: hidden;
+  background: var(--mbl-bottom-sheet-color-bg-container-normal, #161822); border-radius: 16px 16px 0 0; box-shadow: 0 -6px 7px -3px rgba(0,0,0,.25); color: var(--fm-text); touch-action: pan-x; will-change: transform; }
+.fm-sheet-host > .fm-sheet { position: absolute; left: 0; bottom: 0; transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+.fm-sheet.is-dragging { transition: none !important; }
+.fm-sheet-host.is-closed > .fm-sheet { transform: translateY(100%); }
+.fm-sheet__grabber { position: absolute; left: 50%; top: 8px; width: 48px; height: 4px; margin-left: -24px; border-radius: 8px; background: var(--mbl-bottom-sheet-color-bg-grabber-normal, #414455); touch-action: none; cursor: grab; }
+.fm-sheet__grabber::before { content: ""; position: absolute; inset: -12px -24px; }   /* generous drag target */
+.fm-sheet__close { position: absolute; right: 8px; top: 8px; }
+.fm-sheet__back { position: absolute; left: 16px; top: 24px; }
+.fm-sheet__body { display: flex; flex-direction: column; gap: 24px; width: 328px; }
+.fm-sheet__info { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.fm-sheet__title { margin: 0; font: 600 20px/1.25 var(--fm-font); color: var(--fm-text); }
+.fm-sheet__text { margin: 0; font: 400 14px/1.25 var(--fm-font); letter-spacing: .14px; color: var(--fm-text); }
+.fm-sheet__slot { height: 184px; border-radius: 8px; background: #1d1f2a; color: #7f859f; display: flex; align-items: center; justify-content: center; font: 600 14px/18px var(--fm-font); letter-spacing: .14px; }
+.fm-sheet__actions { display: flex; gap: 16px; width: 100%; }
+.fm-sheet__actions .fm-btn { flex: 1 1 0; min-width: 1px; }
+
+/* =====================================================================
+   CAROUSEL / ROW CARD / SQUARE CARD  (Figma 537:18079, Card Containers 537:18077)
+   Row Card thumbnail: stroke 2 white-o15 INSIDE, bg #242733. Footer: title Heading-XS 14 Semibold,
+   subtitle Label-S 12 Regular #c8ccdf, gap 4. Thumb->footer gap 12 (SM/MD), 16 (LG).
+   ===================================================================== */
+.fm-carousel { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.fm-carousel__head { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 0 16px; }
+.fm-carousel__title { margin: 0; font: 600 16px/1.25 var(--fm-font); letter-spacing: .16px; color: var(--fm-text); }
+.fm-carousel__sub { margin: 0; font: 400 12px/1.25 var(--fm-font); letter-spacing: .24px; color: var(--fm-text-subtle); }
+.fm-carousel--lg .fm-carousel__sub, .fm-carousel--channel .fm-carousel__sub { font-size: 10px; letter-spacing: .4px; }
+.fm-carousel__more { position: absolute; right: 16px; top: 0; }
+.fm-rail { display: flex; gap: 12px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding: 0 16px; -webkit-user-select: none; user-select: none; transform: translateX(0); cursor: grab; }
+.fm-rail::-webkit-scrollbar { display: none; }
+.fm-rail > * { scroll-snap-align: start; flex: none; }
+.fm-rail.drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.fm-rail.rebound { transition: transform .62s cubic-bezier(.16,1.12,.3,1); }
+.fm-rail img { -webkit-user-drag: none; pointer-events: none; }
+
+.fm-rcard { display: flex; flex-direction: column; gap: 12px; width: 216px; cursor: pointer; color: var(--fm-text); }
+.fm-rcard__thumb { position: relative; width: 100%; height: 122px; border-radius: 12px; overflow: hidden; background: var(--fm-neutral-medium-dark); }
+.fm-rcard__thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px var(--fm-white-o15); pointer-events: none; z-index: 6; }
+.fm-rcard__thumb > img.fm-rcard__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.fm-rcard--md { width: 292px; } .fm-rcard--md .fm-rcard__thumb { height: 164px; border-radius: 24px; }
+.fm-rcard--lg { width: 324px; gap: 16px; } .fm-rcard--lg .fm-rcard__thumb { height: 186px; border-radius: 24px; }
+.fm-rcard--poster { width: 139px; } .fm-rcard--poster .fm-rcard__thumb { height: 181px; }
+.fm-rcard__tags { position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; align-items: center; z-index: 3; }
+.fm-rcard--lg .fm-rcard__tags { left: 12px; top: 12px; }
+.fm-rcard__prog { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; }
+.fm-rcard__foot { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.fm-rcard__title { font: 600 14px/1.25 var(--fm-font); letter-spacing: .14px; color: var(--fm-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-rcard__sub { font: 400 12px/1.25 var(--fm-font); letter-spacing: .24px; color: var(--fm-text-subtle); height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-rcard:active .fm-rcard__thumb { filter: brightness(.9); }
+/* matchup background (Team Color Gradient) + scorebug */
+.fm-matchup { position: absolute; inset: 0; background:
+  radial-gradient(115% 105% at 0% 100%, rgb(var(--ta, 0 71 27)) 0%, rgb(var(--ta-m, 18 55 39) / .5) 45%, rgba(36,39,51,0) 74%),
+  radial-gradient(115% 105% at 100% 100%, rgb(var(--tb, 70 14 125)) 0%, rgb(var(--tb-m, 53 27 88) / .5) 45%, rgba(36,39,51,0) 74%),
+  var(--fm-neutral-medium-dark); }
+.fm-matchup__logos { position: absolute; left: 3.7%; right: 3.7%; top: 26.23%; bottom: 32.79%; display: flex; align-items: center; justify-content: space-between; }
+.fm-rcard--lg .fm-matchup__logos { left: 4.11%; right: 4.11%; top: 24.39%; bottom: 35.37%; }
+.fm-matchup__logo { height: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; margin: 0 5%; }
+.fm-matchup__logo span { display: flex; align-items: center; justify-content: center; width: 78%; height: 78%; border-radius: 50%; background: rgba(255,255,255,.92); color: #080a13; font: 700 16px/1 var(--fm-font); }
+.fm-scorebug { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 4px 16px; border-radius: 8px; background: var(--fm-scrim-lighter); color: var(--fm-text); z-index: 2; }
+.fm-scorebug__score { width: 30px; text-align: center; font: 700 14px/18px var(--fm-font-cond); letter-spacing: .14px; color: #fafbff; }
+.fm-scorebug__time { width: 62px; text-align: center; font: 700 10px/1.25 var(--fm-font); letter-spacing: .4px; }
+.fm-rcard--md .fm-scorebug, .fm-rcard--lg .fm-scorebug { left: 12px; right: 12px; bottom: 12px; gap: 24px; padding: 4px 32px; border-radius: 12px; }
+.fm-rcard--md .fm-scorebug__score, .fm-rcard--lg .fm-scorebug__score { width: 28px; font-size: 20px; line-height: 25px; letter-spacing: 0; color: #fff; }
+.fm-rcard--md .fm-scorebug__time, .fm-rcard--lg .fm-scorebug__time { font-size: 14px; letter-spacing: .14px; }
+/* channel logo + favorite indicator (micro details registry) */
+.fm-fav { position: absolute; z-index: 3; width: 16px; height: 16px; border-radius: 500px; display: flex; align-items: center; justify-content: center; color: #fafbff; background: var(--mbl-card-row-color-bg-fav-indicator-normal, rgba(255,255,255,.15)); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.fm-fav .fm-ic { width: 12px; height: 12px; }
+
+.fm-scard { position: relative; width: 73px; height: 73px; flex: none; border-radius: 8px; overflow: hidden; background: var(--fm-neutral-darker); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.fm-scard > img { width: 58px; height: 58px; object-fit: contain; display: block; }
+.fm-scard .fm-fav { top: 4px; right: 4px; }
+.fm-scard:active { filter: brightness(.9); }
+
+/* =====================================================================
+   MINI CONTROLLER  (Figma 537:19278)  360x48, bg #161822, artwork 88x48
+   ===================================================================== */
+.fm-mini { display: flex; align-items: center; width: 360px; height: 48px; background: var(--mbl-mini-controller-color-bg-container-normal, #161822); color: var(--fm-text); }
+.fm-mini__art { width: 88px; height: 48px; flex: none; object-fit: cover; display: block; background: var(--fm-neutral-medium-dark); }
+.fm-mini__meta { flex: 1 1 0; min-width: 1px; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 8px; box-shadow: inset 0 0 0 1px #000; }
+.fm-mini__title { font: 600 14px/1.25 var(--fm-font); letter-spacing: .14px; color: var(--fm-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-mini__sub { font: 400 12px/16px var(--fm-font); letter-spacing: .24px; color: var(--fm-text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* =====================================================================
+   PAGINATION  (Figma 2029:29053)  dots 6 / 4 / 2, gap 8, optional pill bg
+   ===================================================================== */
+.fm-pager { display: inline-flex; align-items: center; gap: 8px; padding: 12px; border-radius: 500px; }
+.fm-pager--bg { background: var(--fm-white-o10); box-shadow: inset 0 0 0 1px var(--fm-white-o05); }
+.fm-pager__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.3); flex: none; transition: background-color .15s ease; }
+.fm-pager__dot--xs { width: 4px; height: 4px; } .fm-pager__dot--xxs { width: 2px; height: 2px; }
+.fm-pager__dot.is-selected { background: #fafbff; }
+
+/* =====================================================================
+   SPINNER  (Figma 537:19214)  sizes 48/24/16/12, stroke 6/4/2/2, 1000ms rotation
+   ===================================================================== */
+.fm-spinner { display: block; flex: none; animation: fm-spin 1000ms linear infinite; color: var(--mbl-spinner-color-bg-progress-on-dark, #fafbff); }
+.fm-spinner--on-light { color: var(--mbl-spinner-color-bg-progress-on-light, #080a13); }
+.fm-spinner--on-brand { color: #fff; }
+.fm-spinner circle { fill: none; stroke: currentColor; stroke-linecap: round; }
+@keyframes fm-spin { to { transform: rotate(360deg); } }
+
+/* =====================================================================
+   TOGGLE  (Figma 2676:17158)  Favorite star (24/16) + Switch iOS (64x28) / Android
+   ===================================================================== */
+.fm-fav-toggle { display: inline-flex; width: 24px; height: 24px; color: var(--mbl-toggle-color-icon-favorite-selected, #fafbff); cursor: pointer; background: none; padding: 0; }
+.fm-fav-toggle--sm { width: 16px; height: 16px; }
+.fm-fav-toggle .fm-ic { width: 100%; height: 100%; }
+.fm-fav-toggle .fm-on { display: none; } .fm-fav-toggle.is-on .fm-on { display: block; } .fm-fav-toggle.is-on .fm-off { display: none; }
+.fm-switch { position: relative; display: inline-block; width: 64px; height: 28px; border-radius: 100px; cursor: pointer; background: rgba(120,120,120,.2); overflow: hidden; transition: background-color .2s ease; padding: 0; }
+.fm-switch::after { content: ""; position: absolute; top: 2px; right: 23px; width: 39px; height: 24px; border-radius: 100px; background: #fff; transition: right .2s cubic-bezier(.3,1.3,.5,1); }
+.fm-switch.is-on { background: var(--fm-green); } .fm-switch.is-on::after { right: 2px; }
+.fm-switch--android { width: 52px; height: 32px; background: #e6e0e9; box-shadow: inset 0 0 0 2px #79747e; overflow: visible; }
+.fm-switch--android::after { top: 8px; left: 8px; right: auto; width: 16px; height: 16px; background: #79747e; transition: all .2s ease; }
+.fm-switch--android.is-on { background: var(--fm-green); box-shadow: none; }
+.fm-switch--android.is-on::after { top: 4px; left: 24px; width: 24px; height: 24px; background: #fff; }
+
+/* =====================================================================
+   RADIO BUTTON  (Figma 2333:31131)  icon 20, label Body-M 16 Regular, gap 12
+   ===================================================================== */
+.fm-radio { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font: 400 16px/1.25 var(--fm-font); letter-spacing: .16px; color: var(--fm-text-subtle); background: none; padding: 0; text-align: left; }
+.fm-radio .fm-ic { width: 20px; height: 20px; }
+.fm-radio .fm-on { display: none; }
+.fm-radio.is-selected { color: var(--fm-text); } .fm-radio.is-selected .fm-on { display: block; } .fm-radio.is-selected .fm-off { display: none; }
+.fm-radio:active:not(.is-disabled) { color: var(--fm-text); }
+.fm-radio.is-disabled { color: var(--fm-text-disabled); pointer-events: none; }
+.fm-radio.is-disabled .fm-ic { opacity: .3; }
+.fm-radio-group { display: flex; flex-direction: column; gap: 24px; }
+.fm-radio-group--row { flex-direction: row; }
+
+/* =====================================================================
+   ADDED 2026-10-15 (second pass). Each block cites its Figma node.
+   ===================================================================== */
+
+/* ---- Text Input, Single-line (537:18264; base 537:18278). Field 44 high, radius 8, white-o10, padding 12, gap 8. MEASURED ---- */
+.fm-input{display:flex;flex-direction:column;gap:8px;width:343px;font-family:var(--fm-font);color:var(--fm-text)}
+.fm-input__label{font-weight:600;font-size:14px;line-height:1.25;letter-spacing:.14px}
+.fm-input__field{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:12px;border-radius:8px;background:var(--fm-white-o10)}
+.fm-input__field .fm-ic{width:16px;height:16px;flex:none}
+.fm-input__field input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0;color:var(--fm-text);font-family:var(--fm-font);font-size:16px;line-height:1.25;letter-spacing:.16px}
+.fm-input__field input::placeholder{color:var(--fm-text-subtlest)}
+.fm-input__clear{position:absolute;right:0;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:500px;background:none;color:var(--fm-text);display:flex;align-items:center;justify-content:center}   /* 48 tap area, 16 glyph */
+.fm-input__clear .fm-ic{width:16px;height:16px}
+.fm-input__field:focus-within,.fm-input.is-focus .fm-input__field{box-shadow:inset 0 0 0 1px var(--fm-neutral-lightest)}
+.fm-input.is-error .fm-input__field{box-shadow:inset 0 0 0 1px #ff6377}                    /* semantic/error-light */
+.fm-input__hint{display:flex;align-items:center;gap:4px;padding:4px;border-radius:4px;font-size:14px;line-height:1.25;letter-spacing:.14px}
+.fm-input.is-error .fm-input__hint{color:#ff6377}
+.fm-input.is-disabled .fm-input__field{pointer-events:none}
+.fm-input.is-disabled input{color:var(--fm-text-disabled)}
+.fm-input--has-clear input{padding-right:36px}
+
+/* ---- List Item (537:18916): Generic / Accent / Score. 328 wide. MEASURED ---- */
+.fm-list{display:flex;flex-direction:column;gap:8px;width:328px;font-family:var(--fm-font);color:var(--fm-text)}
+.fm-list__title{margin:0;font-weight:600;font-size:16px;line-height:1.25;letter-spacing:.16px}
+.fm-list__foot{margin:0;font-size:12px;line-height:1.25;letter-spacing:.24px;color:var(--fm-text-subtlest)}
+.fm-list__group{display:flex;flex-direction:column;border-radius:4px;background:var(--fm-white-o05)}   /* Generic group */
+.fm-list__group--accent{gap:8px;background:none}
+.fm-li{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;padding:16px;color:var(--fm-text)}
+.fm-li__lead{flex:none;display:flex;align-items:center}.fm-li__lead img,.fm-li__lead .fm-ic{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.fm-li__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fm-li__label{font-size:14px;line-height:1.25;letter-spacing:.14px}
+.fm-li__sub{font-size:12px;line-height:1.25;letter-spacing:.24px;color:var(--fm-text-subtlest)}
+.fm-li__trail{flex:none;display:flex;align-items:center}.fm-li__trail .fm-ic{width:16px;height:16px}
+.fm-li__status{flex:none;font-size:12px;letter-spacing:.24px;color:var(--fm-text-subtlest)}
+.fm-li:not(.fm-li--accent):not(.fm-li--score)::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:var(--fm-white-o10)}   /* divider: asset not read, white-o10 ASSUMED */
+.fm-li.is-last::after{display:none}
+.fm-li--accent{height:59px;padding:12px 16px;border-radius:8px;background:var(--fm-neutral-darker)}
+.fm-li--accent.is-active{background:linear-gradient(270deg,rgba(29,31,42,0),rgba(3,104,255,.2)),#1d1f2a}
+.fm-li--accent.is-active .fm-li__sub{color:rgba(255,255,255,.4)}
+.fm-li--score{padding:12px 16px;border-radius:8px;background:var(--fm-neutral-darker);justify-content:space-between}
+.fm-li--score.is-live{background:linear-gradient(270deg,rgba(29,31,42,0),rgba(255,58,3,.2)),#161822}
+.fm-li--score .fm-li__lead img{width:48px;height:48px}
+.fm-li__score{font-family:var(--fm-font-cond);font-weight:700;font-size:20px;line-height:1.25;color:var(--fm-green)}
+.fm-li__score--yellow{color:#ffc107}.fm-li__score--white{color:var(--fm-text)}.fm-li__score--proj{color:var(--fm-text-disabled)}
+.fm-li__live{color:#e03100}
+
+/* ---- Page Header (2728:16643): 56 high. Compact / Regular. Back, Title, Icon or Inline action. MEASURED ---- */
+.fm-header{box-sizing:border-box;display:flex;align-items:center;gap:16px;width:360px;height:56px;padding:12px 16px;font-family:var(--fm-font);color:var(--fm-text)}
+.fm-header--regular{width:100%;padding:12px 32px}
+.fm-header__title{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.25;letter-spacing:.16px;white-space:nowrap}
+.fm-header__btn{flex:none;width:48px;height:48px;border:0;border-radius:500px;background:none;color:var(--fm-text);display:flex;align-items:center;justify-content:center}
+.fm-header__btn .fm-ic{width:16px;height:16px}
+.fm-header--back{padding-left:0}.fm-header--icon{padding-right:0}
+.fm-header__inline{border:0;background:none;color:var(--fm-text);font-family:var(--fm-font);font-weight:600;font-size:14px;line-height:1.25;letter-spacing:.14px}
+
+/* ---- Empty State (537:19072): Compact 328 / Regular 656 / Expanded 1016. MEASURED ---- */
+.fm-empty{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:32px;width:328px;padding:32px 0;text-align:center;font-family:var(--fm-font);color:var(--fm-text)}
+.fm-empty--regular{width:656px}.fm-empty--expanded{width:1016px}
+.fm-empty__top{display:flex;flex-direction:column;align-items:center;gap:16px}
+.fm-empty__icon{width:48px;height:48px}
+.fm-empty__text{display:flex;flex-direction:column;gap:12px;width:262.4px}
+.fm-empty--regular .fm-empty__text{width:524.8px}.fm-empty--expanded .fm-empty__text{width:812px}
+.fm-empty__title{font-weight:600;font-size:24px;line-height:1.25}
+.fm-empty__body{font-size:14px;line-height:1.25;letter-spacing:.14px;color:var(--fm-text-subtle)}
+
+/* ---- Claim (2472:31432): Normal / Outlined / Transparent x Small / Large. MEASURED ---- */
+.fm-claim{box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border-radius:500px;background:var(--fm-neutral-dark);color:var(--fm-text);font-family:var(--fm-font);font-weight:700;font-size:14px;line-height:1.25;letter-spacing:.14px;white-space:nowrap}
+.fm-claim .fm-ic{width:16px;height:16px;color:var(--fm-green)}                      /* Available. Unavailable/Generic colours not read: ASSUMED below */
+.fm-claim--unavailable .fm-ic{color:#ff6377}.fm-claim--generic .fm-ic{color:var(--fm-text-subtle)}
+.fm-claim--outlined{background:var(--fm-black-o60,rgba(0,0,0,.6));box-shadow:inset 0 0 0 1px var(--fm-neutral-light)}
+.fm-claim--transparent{background:none}
+.fm-claim--lg{gap:12px;padding:8px 12px;font-size:16px;letter-spacing:.16px}
+.fm-claim--lg .fm-ic{width:24px;height:24px}
+.fm-claim--lg.fm-claim--transparent{gap:8px;padding:4px 12px}
+
+/* ---- Dialog (537:19104). Android/brand: 328 card, radius 4, #1d1f2a, padding 24. iOS: native alert 270 radius 14 (system font) ---- */
+.fm-dialog-scrim{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:360px;background:rgba(0,0,0,.85)}
+.fm-dialog{box-sizing:border-box;width:328px;padding:24px;display:flex;flex-direction:column;gap:10px;border-radius:4px;background:var(--fm-neutral-dark);filter:drop-shadow(0 4px 2px rgba(0,0,0,.25));font-family:var(--fm-font)}
+.fm-dialog__text{display:flex;flex-direction:column;gap:16px}
+.fm-dialog__title{margin:0;font-weight:600;font-size:20px;line-height:1.25;color:var(--fm-text)}
+.fm-dialog__body{margin:0;font-size:16px;line-height:1.5;color:var(--fm-text-subtle)}
+.fm-dialog__actions{display:flex;justify-content:flex-end;gap:36px;padding-top:16px}
+.fm-dialog__actions--stacked{flex-direction:column;align-items:flex-end;gap:24px}
+.fm-dialog__action{border:0;background:none;padding:0;color:var(--fm-text-subtle);font-family:var(--fm-font);font-weight:600;font-size:16px;line-height:1.25;letter-spacing:.16px;text-transform:uppercase;cursor:pointer}
+.fm-dialog__action--primary{color:var(--fm-text)}
+.fm-alert{width:270px;border-radius:14px;background:rgba(30,30,30,.75);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;text-align:center;color:#fff}
+.fm-alert__content{padding:16px;border-bottom:.5px solid rgba(84,84,88,.65);display:flex;flex-direction:column;gap:2px}
+.fm-alert__title{font-weight:600;font-size:17px;line-height:22px;letter-spacing:-.408px}
+.fm-alert__body{font-size:13px;line-height:18px;letter-spacing:-.078px}
+.fm-alert__actions{display:flex}
+.fm-alert__action{flex:1;padding:11px 16px;border:0;background:none;color:#0a84ff;font:inherit;font-weight:600;font-size:17px;line-height:22px;letter-spacing:-.408px}
+.fm-alert__action+.fm-alert__action{border-left:.5px solid rgba(84,84,88,.65)}
+.fm-alert__actions--stacked{flex-direction:column}
+.fm-alert__actions--stacked .fm-alert__action{height:44px;border-bottom:.5px solid rgba(84,84,88,.65)}
+.fm-alert__actions--stacked .fm-alert__action+.fm-alert__action{border-left:0}
+
+/* ---- DVR Status Widget (537:19042): Horizontal (bottom sheet strip) / Stacked. 360 wide, #161822, radius 12. MEASURED ---- */
+.fm-dvr{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px;width:360px;padding:16px;border-radius:12px;background:var(--fm-neutral-darker);overflow:hidden;font-family:var(--fm-font);color:var(--fm-text)}
+.fm-dvr--horizontal{border-radius:12px 12px 0 0}
+.fm-dvr__swipe{width:88px;height:4px;border-radius:16px;background:var(--fm-neutral-medium)}
+.fm-dvr__info{display:flex;flex-direction:column;gap:8px;width:100%}
+.fm-dvr__head{display:flex;align-items:baseline;gap:8px;color:var(--fm-text-subtle);white-space:nowrap}
+.fm-dvr--stacked .fm-dvr__head{flex-direction:column;align-items:flex-start}
+.fm-dvr__title{font-weight:600;font-size:20px;line-height:1.25}
+.fm-dvr__sub{font-size:14px;line-height:1.25;letter-spacing:.14px;overflow:hidden;text-overflow:ellipsis}
+.fm-dvr__warn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;line-height:1.25;letter-spacing:.24px;color:#ffc107}
+.fm-dvr__warn .fm-ic{width:24px;height:24px}
+.fm-dvr__btn{box-sizing:border-box;width:100%;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px;background:rgba(0,0,0,.15);box-shadow:inset 0 0 0 2px var(--fm-white-o10);color:var(--fm-text);font-family:var(--fm-font);font-weight:600;font-size:16px;letter-spacing:.16px;border:0}

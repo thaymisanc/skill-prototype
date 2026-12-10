@@ -1,0 +1,5 @@
+.ctv-page { padding-left: 160px; padding-top: 96px; padding-right: 0; }
+.ctv-carousel-section { margin-bottom: 64px; }
+.ctv-carousel-section:last-child { margin-bottom: 0; }
+.ctv-carousel-row { display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; padding: 14px 160px 14px 0; margin: -14px 0; }
+.ctv-carousel-row::-webkit-scrollbar { display: none; }

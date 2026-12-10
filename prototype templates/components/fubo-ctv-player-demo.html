@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>CTV Player Component</title><style>
+@font-face { font-family: 'FT Regola Neue'; src: url('font/FTRegolaNeue-Regular.otf') format('opentype'); font-weight: 400; }
+@font-face { font-family: 'FT Regola Neue'; src: url('font/FTRegolaNeue-Medium.otf') format('opentype'); font-weight: 500; }
+@font-face { font-family: 'FT Regola Neue'; src: url('font/FTRegolaNeue-Semibold.otf') format('opentype'); font-weight: 600; }
+@font-face { font-family: 'FT Regola Neue'; src: url('font/FTRegolaNeue-Bold.otf') format('opentype'); font-weight: 700; }
+
+html,body{margin:0;width:100%;height:100%;background:#10121a;overflow:hidden}
+
+.ctv-player-root {
+  --pl-bg: #0b0d14; --pl-text: #fafbff; --pl-text-subtle: #c8ccdf; --pl-text-subtlest: #a2a7c0;
+  --pl-live: #e03100; --pl-focus: #fafbff;
+  --pl-tag-secondary-bg: #000000D9; --pl-tag-secondary-border: #ffffff4D; --pl-tag-primary-border: #0000004D;
+  --pl-thumb-border: #ffffff26; --pl-elev-40: #2c2f3d; --pl-track: #0000004D;
+  color-scheme: dark;
+  position: fixed; inset: 0; z-index: 3000; background: #000; display: none; overflow: hidden;
+  font-family: 'FT Regola Neue', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--pl-text); user-select: none;
+}
+.ctv-player-root.open { display: block; }
+.ctv-player-root, .ctv-player-root * { box-sizing: border-box; }
+
+/* 1920x1080 stage, scaled to fit the window so token px values stay true */
+#plxStage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--pl-bg); }
+.ctv-player { position: absolute; inset: 0; }
+.ctv-player-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #12151f 0%, #0b0d14 55%, #0f1320 100%); }
+.ctv-player-controls { position: absolute; inset: 0; z-index: 1; opacity: 1; transition: opacity 400ms ease; }
+.ctv-player-controls.hidden { opacity: 0; pointer-events: none; }
+
+/* Top info */
+.ctv-player-info { position: absolute; left: 178px; top: 70px; right: 160px; transition: opacity 250ms ease; }
+.ctv-player-badges { display: flex; align-items: center; gap: 16px; height: 44px; margin-bottom: 22px; }
+.pl-pill { height: 38px; padding: 0 16px; border-radius: 500px; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; }
+.pl-live { background: var(--pl-live); color: #fff; border: 2px solid var(--pl-tag-primary-border); animation: plxPulse 2.4s infinite; }
+.pl-rec { background: var(--pl-tag-secondary-bg); border: 2px solid var(--pl-tag-secondary-border); }
+.pl-rec::before, .plx-tag.rec::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--pl-live); flex-shrink: 0; }
+.pl-new, .plx-tag.new { background: var(--pl-tag-secondary-bg); border: 2px solid var(--pl-tag-secondary-border); }
+@keyframes plxPulse { 50% { opacity: .72; } }
+.ctv-player-channel { height: 44px; display: flex; align-items: center; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+.ctv-player-channel img { height: 64px; width: 64px; object-fit: contain; margin: -10px 0; }
+.ctv-player-title { font-size: 60px; font-weight: 700; line-height: 1.1; }
+.ctv-player-meta { margin-top: 14px; font-size: 30px; font-weight: 400; color: var(--pl-text-subtle); }
+
+/* Bottom controls */
+.ctv-player-bottom { position: absolute; left: 178px; right: 149px; top: 760px; height: 220px; transition: opacity 250ms ease, transform 350ms cubic-bezier(.2,.8,.2,1); }
+.plx-tray-open .ctv-player-bottom { opacity: 0; transform: translateY(-40px); pointer-events: none; }
+.plx-tray-open .ctv-player-info { opacity: .55; }
+.ctv-player-actions { display: flex; align-items: center; justify-content: space-between; height: 82px; }
+.ctv-player-actions-left, .ctv-player-actions-right { display: flex; gap: 14px; }
+.ctv-player-pillbtn {
+  height: 80px; padding: 0 36px; border-radius: 500px; display: flex; align-items: center; gap: 16px;
+  font-size: 30px; font-weight: 600; color: var(--pl-text); background: rgba(255,255,255,.14);
+  transition: background .15s, color .15s, transform .15s; white-space: nowrap;
+}
+.ctv-player-pillbtn.dimmed { color: rgba(250,251,255,.45); background: rgba(255,255,255,.08); }
+.ctv-player-icon-btn {
+  width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.14); color: var(--pl-text);
+  display: flex; align-items: center; justify-content: center; position: relative; transition: background .15s, color .15s, transform .15s;
+}
+.ctv-player-pillbtn.focused, .ctv-player-icon-btn.focused { background: var(--pl-focus); color: #080A13; transform: scale(1.04); }
+.ctv-player-pillbtn.dimmed.focused { color: #080A13; opacity: .9; }
+.plx-tooltip {
+  position: absolute; bottom: calc(100% + 18px); left: 50%; transform: translateX(-50%);
+  padding: 10px 20px; border-radius: 10px; background: #fff; color: #080A13; font-size: 24px; font-weight: 600;
+  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.plx-tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 9px solid transparent; border-top-color: #fff; }
+.ctv-player-icon-btn.focused .plx-tooltip { opacity: 1; }
+
+.ctv-player-progress { position: relative; height: 10px; margin-top: 44px; border-radius: 500px; background: rgba(255,255,255,.28); }
+.ctv-player-progress-played { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 500px; transition: width 300ms linear; }
+.ctv-player-progress-played.live { background: var(--pl-live); }
+.ctv-player-progress-played.vod { background: var(--pl-text); }
+.ctv-player-progress-head { position: absolute; right: -2px; top: 50%; width: 5px; height: 22px; border-radius: 3px; background: #fff; transform: translateY(-50%); }
+.ctv-player-time { position: relative; height: 40px; margin-top: 18px; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctv-player-time .el { position: absolute; top: 0; transform: translateX(-50%); }
+.ctv-player-time .rem { position: absolute; right: 0; top: 0; }
+
+/* ===== More Live TV tray (same card anatomy as the CTV home carousels) ===== */
+.plx-more-tv { position: absolute; left: 0; right: 0; top: 1080px; z-index: 2; transition: transform 450ms cubic-bezier(.2,.8,.2,1), opacity 300ms ease; opacity: 0; pointer-events: none; }
+.plx-tray-open .plx-more-tv { transform: translateY(-460px); opacity: 1; pointer-events: auto; }
+.plx-more-tv .plx-viewport { position: relative; padding: 14px 0; margin: -14px 0; overflow: hidden; }
+.plx-more-tv .plx-track { display: flex; gap: 32px; padding-left: 160px; width: max-content; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.plx-card { width: 376px; flex: none; position: relative; cursor: pointer; }
+.plx-tw { position: relative; transition: transform .18s ease-out; }
+.plx-card.f .plx-tw { transform: scale(1.03); }
+.plx-thumb { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 24px; overflow: hidden; background: var(--pl-elev-40) center/cover; box-shadow: inset 0 0 0 2px var(--pl-thumb-border); }
+.plx-card.f .plx-thumb { box-shadow: none; }
+.plx-ring { position: absolute; inset: -6px; border-radius: 30px; border: 6px solid transparent; pointer-events: none; z-index: 5; transition: border-color .15s; }
+.plx-card.f .plx-ring { border-color: var(--pl-focus); box-shadow: 0 0 0 2px #080A13; }
+.plx-tag { position: absolute; left: 16px; top: 16px; height: 34px; padding: 0 12px; border-radius: 500px; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; z-index: 3; }
+.plx-tag.live { background: var(--pl-live); color: #fff; border: 2px solid var(--pl-tag-primary-border); animation: plxPulse 2.4s infinite; }
+.plx-tag.time, .plx-tag.rec { background: var(--pl-tag-secondary-bg); border: 2px solid var(--pl-tag-secondary-border); }
+.plx-tag.rec::before { width: 10px; height: 10px; }
+.plx-tag + .plx-tag { left: auto; }
+.plx-tags { position: absolute; left: 16px; top: 16px; display: flex; gap: 8px; z-index: 3; }
+.plx-tags .plx-tag { position: static; }
+.plx-score { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 52px; border-radius: 14px; background: rgba(8,10,19,.72); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; z-index: 2; }
+.plx-score .plx-clk { font-size: 18px; font-weight: 600; color: var(--pl-text-subtle); }
+.plx-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--pl-track); z-index: 3; }
+.plx-prog i { display: block; height: 100%; border-radius: 500px; background: var(--pl-live); }
+.plx-foot { padding: 16px 6px 0; }
+.plx-foot .plx-t { font-size: 28px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plx-foot .plx-s { margin-top: 4px; font-size: 18px; color: var(--pl-text-subtlest); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.plx-chips { display: flex; gap: 24px; padding: 10px 0 10px 160px; margin-top: 30px; width: max-content; }
+.plx-chip { height: 72px; padding: 0 36px; border-radius: 24px; border: 3px solid rgba(250,251,255,.2); background: rgba(8,10,19,.7); display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 600; flex: none; transition: all .15s; }
+.plx-chip.on { background: rgba(250,251,255,.18); border-color: rgba(250,251,255,.5); }
+.plx-chip.f { background: #fafbff; color: #080A13; border-color: #fafbff; transform: scale(1.03); }
+.plx-chip svg { margin-left: -14px; }
+
+.ctv-player-hint { position: absolute; bottom: 8px; right: 16px; font-size: 12px; color: rgba(200,204,223,.5); z-index: 10; transition: opacity .6s; }
+.ctv-player-hint.fade-out { opacity: 0; }
+
+</style></head><body>
+<div class="ctv-player-root" id="ctvPlayerRoot">
+<div id="plxStage">
+<div class="ctv-player" id="ctvPlayer">
+  <div class="ctv-player-bg" id="playerBg"></div>
+
+  <div class="ctv-player-controls" id="playerControls">
+    <div class="ctv-player-info" id="playerInfo">
+      <div class="ctv-player-badges">
+        <span class="pl-pill pl-live" id="badgeLive">LIVE</span>
+        <span class="pl-pill pl-rec" id="badgeRec" style="display:none">REC</span>
+        <span class="ctv-player-channel" id="channelLogo"></span>
+      </div>
+      <div class="ctv-player-title" id="playerTitle"></div>
+      <div class="ctv-player-meta" id="playerMeta"></div>
+    </div>
+
+    <div class="ctv-player-bottom" id="playerBottom">
+      <div class="ctv-player-actions">
+        <div class="ctv-player-actions-left">
+          <div class="ctv-player-pillbtn" data-action="startover" id="btnStartOver"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.4983 4.70421L6.75 10.3497V6.37521C6.75 5.961 6.41421 5.62521 6 5.62521C5.58579 5.62521 5.25 5.961 5.25 6.37521V17.6252C5.25 18.0394 5.58579 18.3752 6 18.3752C6.41421 18.3752 6.75 18.0394 6.75 17.6252V13.6508L16.4983 19.2963C17.4983 19.8754 18.75 19.1538 18.75 17.9982V6.00225C18.75 4.84666 17.4983 4.12508 16.4983 4.70421ZM17.25 17.9982L6.89309 12.0002L17.25 6.00224L17.25 17.9982Z" fill="currentColor"/></svg> Start over</div>
+          <div class="ctv-player-pillbtn dimmed" data-action="golive" id="btnGoLive">Go to Live <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.50173 4.70421L17.25 10.3497V6.37521C17.25 5.961 17.5858 5.62521 18 5.62521C18.4142 5.62521 18.75 5.961 18.75 6.37521V17.6252C18.75 18.0394 18.4142 18.3752 18 18.3752C17.5858 18.3752 17.25 18.0394 17.25 17.6252V13.6508L7.50173 19.2963C6.50173 19.8754 5.25 19.1538 5.25 17.9982V6.00225C5.25 4.84666 6.50173 4.12508 7.50173 4.70421ZM6.75 17.9982L17.1069 12.0002L6.75 6.00224L6.75 17.9982Z" fill="currentColor"/></svg></div>
+        </div>
+        <div class="ctv-player-actions-right">
+          <div class="ctv-player-icon-btn" data-action="miniguide"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.25 18.3971V13.1029C11.25 12.908 11.095 12.75 10.9038 12.75H2.59615C2.40498 12.75 2.25 12.908 2.25 13.1029V18.3971C2.25 18.592 2.40498 18.75 2.59615 18.75H10.9038C11.095 18.75 11.25 18.592 11.25 18.3971ZM11.25 10.8971V5.60294C11.25 5.40802 11.095 5.25 10.9038 5.25H2.59615C2.40498 5.25 2.25 5.40802 2.25 5.60294V10.8971C2.25 11.092 2.40498 11.25 2.59615 11.25H10.9038C11.095 11.25 11.25 11.092 11.25 10.8971ZM21.4038 12.75H13.0962C12.905 12.75 12.75 12.908 12.75 13.1029V18.3971C12.75 18.592 12.905 18.75 13.0962 18.75H21.4038C21.595 18.75 21.75 18.592 21.75 18.3971V13.1029C21.75 12.908 21.595 12.75 21.4038 12.75ZM3.75 6.75V9.75H9.75V6.75H3.75ZM3.75 14.25V17.25H9.75V14.25H3.75ZM14.25 14.25V17.25H20.25V14.25H14.25ZM14.25 6.75V9.75H20.25V6.75H14.25ZM12.75 5.60294C12.75 5.40802 12.905 5.25 13.0962 5.25H21.4038C21.595 5.25 21.75 5.40802 21.75 5.60294V10.8971C21.75 11.092 21.595 11.25 21.4038 11.25H13.0962C12.905 11.25 12.75 11.092 12.75 10.8971V5.60294Z" fill="currentColor"/></svg><span class="plx-tooltip">Mini guide</span></div>
+          <div class="ctv-player-icon-btn" data-action="record"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 9C13.6568 9.00006 15 10.3432 15 12C15 13.6568 13.6568 14.9999 12 15C10.3432 15 9.00001 13.6569 9.00001 12C9.00001 10.3431 10.3432 9 12 9Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25C14.585 2.25276 17.0637 3.28054 18.8916 5.1084C20.7195 6.93628 21.7473 9.415 21.75 12C21.75 13.9284 21.1778 15.8136 20.1065 17.417C19.0352 19.0201 17.5128 20.2699 15.7315 21.0078C13.9499 21.7458 11.989 21.9387 10.0977 21.5625C8.20642 21.1863 6.469 20.258 5.10548 18.8945C3.74198 17.531 2.81375 15.7936 2.43751 13.9023C2.0613 12.011 2.25424 10.0501 2.99219 8.26855C3.73013 6.48718 4.97983 4.96483 6.58301 3.89355C8.18639 2.82221 10.0716 2.25 12 2.25ZM15.1572 4.37793C13.6498 3.75354 11.9909 3.58995 10.3906 3.9082C8.79031 4.22653 7.3198 5.01226 6.16602 6.16602C5.01224 7.3198 4.22654 8.79028 3.90821 10.3906C3.58992 11.9909 3.75353 13.6498 4.37794 15.1572C5.0023 16.6645 6.05954 17.9529 7.41602 18.8594C8.77273 19.7659 10.3683 20.25 12 20.25C14.1872 20.2475 16.2844 19.3777 17.8311 17.8311C19.3777 16.2844 20.2475 14.1872 20.25 12C20.25 10.3684 19.7658 8.77364 18.8594 7.41699C17.9529 6.06033 16.6647 5.00236 15.1572 4.37793Z" fill="currentColor"/></svg><span class="plx-tooltip">Record</span></div>
+          <div class="ctv-player-icon-btn" data-action="schedule"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M19.5 3H17.25V2.25C17.25 2.05109 17.171 1.86032 17.0303 1.71967C16.8897 1.57902 16.6989 1.5 16.5 1.5C16.3011 1.5 16.1103 1.57902 15.9697 1.71967C15.829 1.86032 15.75 2.05109 15.75 2.25V3H8.25V2.25C8.25 2.05109 8.17098 1.86032 8.03033 1.71967C7.88968 1.57902 7.69891 1.5 7.5 1.5C7.30109 1.5 7.11032 1.57902 6.96967 1.71967C6.82902 1.86032 6.75 2.05109 6.75 2.25V3H4.5C4.10218 3 3.72064 3.15804 3.43934 3.43934C3.15804 3.72064 3 4.10218 3 4.5V19.5C3 19.8978 3.15804 20.2794 3.43934 20.5607C3.72064 20.842 4.10218 21 4.5 21H19.5C19.8978 21 20.2794 20.842 20.5607 20.5607C20.842 20.2794 21 19.8978 21 19.5V4.5C21 4.10218 20.842 3.72064 20.5607 3.43934C20.2794 3.15804 19.8978 3 19.5 3ZM6.75 4.5V5.25C6.75 5.44891 6.82902 5.63968 6.96967 5.78033C7.11032 5.92098 7.30109 6 7.5 6C7.69891 6 7.88968 5.92098 8.03033 5.78033C8.17098 5.63968 8.25 5.44891 8.25 5.25V4.5H15.75V5.25C15.75 5.44891 15.829 5.63968 15.9697 5.78033C16.1103 5.92098 16.3011 6 16.5 6C16.6989 6 16.8897 5.92098 17.0303 5.78033C17.171 5.63968 17.25 5.44891 17.25 5.25V4.5H19.5V7.5H4.5V4.5H6.75ZM19.5 19.5H4.5V9H19.5V19.5Z" fill="currentColor"/></svg><span class="plx-tooltip">Schedule</span></div>
+          <div class="ctv-player-icon-btn" data-action="lastchannel"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12.2487 7.50002V11.5753L15.6349 13.6069C15.8055 13.7093 15.9284 13.8753 15.9766 14.0684C16.0247 14.2614 15.9943 14.4657 15.8918 14.6363C15.7894 14.8068 15.6234 14.9297 15.4303 14.9779C15.2373 15.0261 15.033 14.9956 14.8624 14.8931L11.1124 12.6431C11.0014 12.5765 10.9096 12.4822 10.8459 12.3695C10.7821 12.2568 10.7486 12.1295 10.7487 12V7.50002C10.7487 7.30111 10.8277 7.11034 10.9684 6.96969C11.109 6.82904 11.2998 6.75002 11.4987 6.75002C11.6976 6.75002 11.8884 6.82904 12.029 6.96969C12.1697 7.11034 12.2487 7.30111 12.2487 7.50002ZM20.7856 5.30721C20.6485 5.25036 20.4977 5.23542 20.3522 5.26429C20.2067 5.29316 20.073 5.36454 19.9681 5.46939L18.8112 6.62908C18.5084 6.30002 18.1962 5.97283 17.8643 5.63627C16.6135 4.38537 15.0219 3.53079 13.2882 3.17932C11.5545 2.82785 9.75573 2.99507 8.11655 3.66008C6.47737 4.3251 5.07051 5.45842 4.07175 6.91843C3.073 8.37845 2.52664 10.1004 2.50095 11.8692C2.47526 13.6379 2.97138 15.375 3.92731 16.8634C4.88324 18.3519 6.25659 19.5256 7.87577 20.2379C9.49494 20.9502 11.2881 21.1696 13.0313 20.8687C14.7744 20.5677 16.3902 19.7597 17.6768 18.5456C17.7485 18.4779 17.8061 18.3968 17.8464 18.3068C17.8866 18.2168 17.9088 18.1198 17.9116 18.0212C17.9144 17.9227 17.8977 17.8246 17.8626 17.7324C17.8275 17.6403 17.7745 17.556 17.7068 17.4844C17.6391 17.4127 17.5579 17.3551 17.468 17.3148C17.378 17.2746 17.2809 17.2524 17.1824 17.2496C17.0839 17.2468 16.9857 17.2635 16.8936 17.2986C16.8015 17.3337 16.7172 17.3867 16.6456 17.4544C15.5735 18.466 14.2272 19.1392 12.7747 19.39C11.3223 19.6409 9.82811 19.4582 8.47889 18.8648C7.12968 18.2714 5.98522 17.2935 5.18849 16.0535C4.39176 14.8134 3.97809 13.3661 3.99915 11.8923C4.0202 10.4185 4.47506 8.98357 5.30689 7.76677C6.13872 6.54998 7.31065 5.60527 8.67627 5.05065C10.0419 4.49603 11.5407 4.35609 12.9854 4.64832C14.43 4.94056 15.7566 5.652 16.7993 6.69377C17.1312 7.02939 17.4434 7.35939 17.7471 7.69033L16.2181 9.21939C16.1131 9.32429 16.0415 9.45798 16.0125 9.60354C15.9836 9.7491 15.9984 9.89999 16.0552 10.0371C16.112 10.1742 16.2083 10.2914 16.3317 10.3738C16.4551 10.4562 16.6003 10.5001 16.7487 10.5H20.4987C20.6976 10.5 20.8884 10.421 21.029 10.2803C21.1697 10.1397 21.2487 9.94893 21.2487 9.75002V6.00002C21.2487 5.85168 21.2046 5.70669 21.1222 5.58337C21.0398 5.46005 20.9226 5.36395 20.7856 5.30721Z" fill="currentColor"/></svg><span class="plx-tooltip">Play the last channel</span></div>
+          <div class="ctv-player-icon-btn" data-action="captions"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M21 4.5H3C2.60218 4.5 2.22064 4.65804 1.93934 4.93934C1.65804 5.22064 1.5 5.60218 1.5 6V18C1.5 18.3978 1.65804 18.7794 1.93934 19.0607C2.22064 19.342 2.60218 19.5 3 19.5H21C21.3978 19.5 21.7794 19.342 22.0607 19.0607C22.342 18.7794 22.5 18.3978 22.5 18V6C22.5 5.60218 22.342 5.22064 22.0607 4.93934C21.7794 4.65804 21.3978 4.5 21 4.5ZM21 18H3V6H21V18ZM11.1487 14.2228C11.2483 14.395 11.2754 14.5997 11.2241 14.7918C11.1727 14.984 11.0472 15.1479 10.875 15.2475C10.3049 15.5767 9.65826 15.75 8.99998 15.75C8.3417 15.75 7.69501 15.5768 7.12492 15.2476C6.55482 14.9185 6.08141 14.4451 5.75226 13.875C5.42312 13.305 5.24984 12.6583 5.24984 12C5.24984 11.3417 5.42312 10.695 5.75226 10.125C6.08141 9.55488 6.55482 9.08148 7.12492 8.75236C7.69501 8.42323 8.3417 8.24997 8.99998 8.25C9.65826 8.25003 10.3049 8.42333 10.875 8.7525C10.963 8.80029 11.0406 8.86523 11.1031 8.94348C11.1656 9.02173 11.2118 9.11171 11.239 9.20811C11.2661 9.3045 11.2737 9.40536 11.2613 9.50474C11.2489 9.60412 11.2166 9.7 11.1665 9.78673C11.1165 9.87345 11.0495 9.94927 10.9696 10.0097C10.8898 10.0701 10.7986 10.1139 10.7015 10.1386C10.6044 10.1632 10.5034 10.1681 10.4044 10.1531C10.3054 10.138 10.2104 10.1033 10.125 10.0509C9.78294 9.85366 9.39499 9.74987 9.00012 9.75C8.60525 9.75013 8.21736 9.85418 7.87544 10.0517C7.53351 10.2492 7.24959 10.5332 7.05219 10.8752C6.85479 11.2172 6.75088 11.6051 6.75088 12C6.75088 12.3949 6.85479 12.7828 7.05219 13.1248C7.24959 13.4668 7.53351 13.7508 7.87544 13.9483C8.21736 14.1458 8.60525 14.2499 9.00012 14.25C9.39499 14.2501 9.78294 14.1463 10.125 13.9491C10.2971 13.8498 10.5016 13.8229 10.6935 13.8742C10.8854 13.9255 11.0492 14.0509 11.1487 14.2228ZM18.6487 14.2228C18.7483 14.395 18.7754 14.5997 18.7241 14.7918C18.6727 14.984 18.5472 15.1479 18.375 15.2475C17.8049 15.5767 17.1583 15.75 16.5 15.75C15.8417 15.75 15.195 15.5768 14.6249 15.2476C14.0548 14.9185 13.5814 14.4451 13.2523 13.875C12.9231 13.305 12.7498 12.6583 12.7498 12C12.7498 11.3417 12.9231 10.695 13.2523 10.125C13.5814 9.55488 14.0548 9.08148 14.6249 8.75236C15.195 8.42323 15.8417 8.24997 16.5 8.25C17.1583 8.25003 17.8049 8.42333 18.375 8.7525C18.463 8.80029 18.5406 8.86523 18.6031 8.94348C18.6656 9.02173 18.7118 9.11171 18.739 9.20811C18.7661 9.3045 18.7737 9.40536 18.7613 9.50474C18.7489 9.60412 18.7166 9.7 18.6665 9.78673C18.6165 9.87345 18.5495 9.94927 18.4696 10.0097C18.3898 10.0701 18.2986 10.1139 18.2015 10.1386C18.1044 10.1632 18.0034 10.1681 17.9044 10.1531C17.8054 10.138 17.7104 10.1033 17.625 10.0509C17.2829 9.85366 16.895 9.74987 16.5001 9.75C16.1052 9.75013 15.7174 9.85418 15.3754 10.0517C15.0335 10.2492 14.7496 10.5332 14.5522 10.8752C14.3548 11.2172 14.2509 11.6051 14.2509 12C14.2509 12.3949 14.3548 12.7828 14.5522 13.1248C14.7496 13.4668 15.0335 13.7508 15.3754 13.9483C15.7174 14.1458 16.1052 14.2499 16.5001 14.25C16.895 14.2501 17.2829 14.1463 17.625 13.9491C17.7971 13.8498 18.0016 13.8229 18.1935 13.8742C18.3854 13.9255 18.5492 14.0509 18.6487 14.2228Z" fill="currentColor"/></svg><span class="plx-tooltip">Closed captions</span></div>
+          <div class="ctv-player-icon-btn" data-action="settings"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M11.5009 7.38549C10.6109 7.38549 9.74097 7.65612 9.001 8.16316C8.26103 8.6702 7.6843 9.39088 7.34373 10.2341C7.00316 11.0772 6.91405 12.005 7.08767 12.9002C7.26129 13.7953 7.68985 14.6175 8.31914 15.2628C8.94843 15.9082 9.75019 16.3476 10.623 16.5257C11.4959 16.7037 12.4006 16.6124 13.2228 16.2631C14.045 15.9138 14.7478 15.3224 15.2422 14.5636C15.7367 13.8047 16.0006 12.9126 16.0006 11.9999C15.9993 10.7765 15.5249 9.60353 14.6813 8.73843C13.8377 7.87333 12.6939 7.38676 11.5009 7.38549ZM11.5009 15.0762C10.9076 15.0762 10.3276 14.8958 9.8343 14.5578C9.34099 14.2197 8.95649 13.7393 8.72945 13.1772C8.5024 12.615 8.443 11.9965 8.55874 11.3998C8.67449 10.803 8.96019 10.2549 9.37972 9.82466C9.79925 9.39443 10.3338 9.10144 10.9157 8.98274C11.4976 8.86404 12.1007 8.92496 12.6489 9.1578C13.197 9.39064 13.6655 9.78493 13.9951 10.2908C14.3247 10.7967 14.5007 11.3915 14.5007 11.9999C14.5007 12.8158 14.1846 13.5983 13.6221 14.1752C13.0595 14.7521 12.2965 15.0762 11.5009 15.0762ZM21.807 10.0013C21.7861 9.89299 21.7428 9.79058 21.6798 9.701C21.6169 9.61142 21.5359 9.53679 21.4424 9.48217L18.646 7.84789L18.6348 4.61587C18.6344 4.50456 18.6105 4.39465 18.5647 4.29374C18.5189 4.19282 18.4523 4.10331 18.3695 4.03137C17.3551 3.15146 16.187 2.47714 14.9272 2.04428C14.828 2.00985 14.7229 1.9971 14.6186 2.00687C14.5143 2.01664 14.4131 2.04871 14.3216 2.101L11.5009 3.71798L8.67734 2.09812C8.5858 2.04553 8.48452 2.01322 8.38005 2.00329C8.27557 1.99335 8.17023 2.00601 8.07082 2.04044C6.81199 2.47646 5.64521 3.15335 4.63232 4.03522C4.54961 4.10705 4.48306 4.19641 4.43726 4.29715C4.39146 4.39788 4.3675 4.5076 4.36703 4.61875L4.35296 7.85366L1.5566 9.48794C1.46305 9.54256 1.38206 9.61719 1.31913 9.70677C1.25621 9.79634 1.21283 9.89876 1.19194 10.0071C0.936019 11.3259 0.936019 12.6835 1.19194 14.0024C1.21283 14.1107 1.25621 14.2131 1.31913 14.3027C1.38206 14.3923 1.46305 14.4669 1.5566 14.5215L4.35296 16.1558L4.36421 19.3878C4.36455 19.4991 4.38845 19.609 4.43425 19.7099C4.48006 19.8109 4.54668 19.9004 4.62951 19.9723C5.64388 20.8522 6.812 21.5265 8.07176 21.9594C8.17097 21.9938 8.27611 22.0066 8.38041 21.9968C8.48471 21.987 8.58586 21.955 8.67734 21.9027L11.5009 20.2819L14.3244 21.9017C14.4362 21.9656 14.5621 21.9987 14.69 21.9979C14.7719 21.9978 14.8533 21.9842 14.931 21.9575C16.1896 21.522 17.3564 20.8458 18.3695 19.9646C18.4522 19.8928 18.5187 19.8034 18.5645 19.7027C18.6103 19.602 18.6343 19.4922 18.6348 19.3811L18.6488 16.1462L21.4452 14.5119C21.5387 14.4573 21.6197 14.3826 21.6826 14.2931C21.7456 14.2035 21.7889 14.1011 21.8098 13.9928C22.0643 12.675 22.0634 11.3187 21.807 10.0013ZM20.4009 13.3573L17.7226 14.9195C17.6053 14.9879 17.5081 15.0876 17.4414 15.2079C17.387 15.304 17.3298 15.4059 17.2717 15.5021C17.1973 15.6233 17.1577 15.7636 17.1574 15.9068L17.1433 19.0071C16.4234 19.5869 15.6214 20.0505 14.765 20.3818L12.0633 18.8379C11.9512 18.7743 11.825 18.7412 11.6968 18.7418H11.679C11.5656 18.7418 11.4512 18.7418 11.3378 18.7418C11.2036 18.7384 11.071 18.7715 10.9534 18.8379L8.24987 20.3857C7.39166 20.0568 6.58745 19.5955 5.86504 19.0177L5.85473 15.9222C5.85427 15.7787 5.81465 15.6381 5.74037 15.5165C5.68224 15.4204 5.62506 15.3242 5.57163 15.2223C5.50537 15.1001 5.40822 14.9985 5.2904 14.9282L2.60934 13.3621C2.4706 12.4621 2.4706 11.5454 2.60934 10.6454L5.2829 9.08033C5.40024 9.0119 5.4974 8.91227 5.56413 8.79193C5.6185 8.69579 5.67568 8.59389 5.7338 8.49776C5.8082 8.37653 5.84783 8.23627 5.84817 8.09303L5.86223 4.99271C6.58211 4.41297 7.38411 3.94939 8.2405 3.618L10.9384 5.16191C11.0558 5.22865 11.1886 5.26185 11.3228 5.25804C11.4362 5.25804 11.5506 5.25804 11.664 5.25804C11.7982 5.26148 11.9308 5.2283 12.0483 5.16191L14.7519 3.61415C15.6101 3.943 16.4143 4.40431 17.1367 4.98214L17.147 8.07765C17.1475 8.22118 17.1871 8.3617 17.2614 8.48334C17.3195 8.57947 17.3767 8.67561 17.4301 8.77751C17.4964 8.89971 17.5936 9.00133 17.7114 9.07168L20.3924 10.6377C20.533 11.5384 20.5346 12.4561 20.3971 13.3573H20.4009Z" fill="currentColor"/></svg><span class="plx-tooltip">Settings</span></div>
+          <div class="ctv-player-icon-btn" data-action="accessibility"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2.25C10.0716 2.25 8.18657 2.82183 6.58319 3.89317C4.97982 4.96452 3.73013 6.48726 2.99218 8.26884C2.25422 10.0504 2.06114 12.0108 2.43735 13.9021C2.81355 15.7934 3.74215 17.5307 5.10571 18.8943C6.46928 20.2579 8.20656 21.1865 10.0979 21.5627C11.9892 21.9389 13.9496 21.7458 15.7312 21.0078C17.5127 20.2699 19.0355 19.0202 20.1068 17.4168C21.1782 15.8134 21.75 13.9284 21.75 12C21.7473 9.41498 20.7192 6.93661 18.8913 5.10872C17.0634 3.28084 14.585 2.25273 12 2.25ZM12 20.25C10.3683 20.25 8.77326 19.7661 7.41655 18.8596C6.05984 17.9531 5.00242 16.6646 4.378 15.1571C3.75358 13.6496 3.5902 11.9908 3.90853 10.3905C4.22685 8.79016 5.01259 7.32015 6.16637 6.16637C7.32016 5.01259 8.79017 4.22685 10.3905 3.90852C11.9909 3.59019 13.6497 3.75357 15.1571 4.37799C16.6646 5.00242 17.9531 6.05984 18.8596 7.41655C19.7662 8.77325 20.25 10.3683 20.25 12C20.2475 14.1873 19.3775 16.2843 17.8309 17.8309C16.2843 19.3775 14.1873 20.2475 12 20.25ZM10.5 7.5C10.5 7.20333 10.588 6.91332 10.7528 6.66664C10.9176 6.41997 11.1519 6.22771 11.426 6.11418C11.7001 6.00065 12.0017 5.97094 12.2926 6.02882C12.5836 6.0867 12.8509 6.22956 13.0607 6.43934C13.2704 6.64912 13.4133 6.91639 13.4712 7.20736C13.5291 7.49834 13.4994 7.79994 13.3858 8.07402C13.2723 8.34811 13.08 8.58238 12.8334 8.7472C12.5867 8.91203 12.2967 9 12 9C11.6022 9 11.2206 8.84196 10.9393 8.56066C10.658 8.27936 10.5 7.89782 10.5 7.5ZM17.25 10.5C17.25 10.6989 17.171 10.8897 17.0303 11.0303C16.8897 11.171 16.6989 11.25 16.5 11.25H12.75V12.5231L15.6244 16.8356C15.7348 17.0012 15.7749 17.2039 15.7358 17.399C15.6968 17.5942 15.5818 17.7659 15.4163 17.8762C15.2507 17.9866 15.048 18.0267 14.8528 17.9877C14.6577 17.9487 14.486 17.8337 14.3756 17.6681L12 14.1056L9.62438 17.6681C9.56972 17.7501 9.49944 17.8205 9.41756 17.8754C9.33568 17.9302 9.2438 17.9684 9.14717 17.9877C8.95202 18.0267 8.74935 17.9866 8.58375 17.8762C8.41816 17.7659 8.3032 17.5942 8.26417 17.399C8.22514 17.2039 8.26523 17.0012 8.37563 16.8356L11.25 12.5231V11.25H7.5C7.30109 11.25 7.11033 11.171 6.96967 11.0303C6.82902 10.8897 6.75 10.6989 6.75 10.5C6.75 10.3011 6.82902 10.1103 6.96967 9.96967C7.11033 9.82902 7.30109 9.75 7.5 9.75H16.5C16.6989 9.75 16.8897 9.82902 17.0303 9.96967C17.171 10.1103 17.25 10.3011 17.25 10.5Z" fill="currentColor"/></svg><span class="plx-tooltip">Accessibility</span></div>
+        </div>
+      </div>
+      <div class="ctv-player-progress"><div class="ctv-player-progress-played live" id="progressPlayed"><div class="ctv-player-progress-head"></div></div></div>
+      <div class="ctv-player-time"><span class="el" id="timeElapsed"></span><span class="rem" id="timeRemaining"></span></div>
+    </div>
+
+    <!-- More Live TV: hidden until Down is pressed -->
+    <div class="plx-more-tv" id="moreTv">
+      <div class="plx-viewport"><div class="plx-track" id="moreTrack"></div></div>
+      <div class="plx-chips" id="moreChips"></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="ctv-player-hint" id="playerHint">&larr; &rarr; &uarr; &darr; Navigate &bull; Enter Select &bull; Esc Back</div>
+</div>
+<script>
+(function () {
+/* ====== CTV VIDEO PLAYER — DATA-DRIVEN ====== */
+const CH = { 'Disney Jr.':'disney', 'ESPN':'espn', 'ESPN2':'espn2', 'FOX':'fox', 'AMC':'amc', 'NBC':'nbc', 'USA':'usa', 'Hallmark':'hallmark', 'Nick Jr.':'nick-jr', 'FS2':'fs2' };
+const IMGBASE = 'image assets/';
+const MORE_LIVE = [
+  { t:'Argentina vs Egypt',  s:'International Friendly • fubo Sports Network', img:'sports/slate (2).png', tag:'live', score:['1',"82'",'0'], p:.72, channel:'fubo Sports Network', meta:"International Friendly • 82'" },
+  { t:'Switzerland vs Colombia', s:'International Friendly • FOX Sports 2', img:'sports/slate (3).png', tag:'live', score:['2',"77'",'2'], p:.64, channel:'FS2', meta:"International Friendly • 77'" },
+  { t:'Rangers vs Bruins', s:'NHL • ESPN', img:'sports/slate (4).png', tag:'live', score:['3','2nd 12:41','2'], p:.45, channel:'ESPN', meta:'NHL • 2nd Period' },
+  { t:'Eagles vs Bears', s:'NFL • FOX', img:'sports/slate (5).png', tag:'rec', score:['14','Q3 05:12','10'], p:.55, channel:'FOX', meta:'NFL • 3rd Quarter', badge:'rec' },
+  { t:'Lightning vs Rangers', s:'NHL • ESPN2', img:'sports/slate.png', tag:'time', time:'9:00pm', p:0, channel:'ESPN2', meta:'NHL • Tonight 9:00pm', badge:null },
+  { t:'Billions', s:'S7 E3 • Showtime', img:'shows/02.png', tag:'rec', extra:'New', p:.3, channel:'Showtime', meta:'S7 E3 • Drama • TV-MA', badge:'rec' }
+];
+const CHIPS = ['Recommended','All','Favorites','Trending','4K','Live Sports','Soccer','PPV'];
+const CHECK = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#10121a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const $ = id => document.getElementById(id);
+const root = $('ctvPlayerRoot'), ctvPlayer = $('ctvPlayer'), stage = $('plxStage'), playerControls = $('playerControls'), playerHint = $('playerHint');
+const progressPlayed = $('progressPlayed'), badgeLive = $('badgeLive'), badgeRec = $('badgeRec'), channelLogo = $('channelLogo');
+const playerTitle = $('playerTitle'), playerMeta = $('playerMeta'), playerBg = $('playerBg');
+const moreTrack = $('moreTrack'), moreChips = $('moreChips');
+const pillEls = [...document.querySelectorAll('.ctv-player-pillbtn')];
+const iconBtnEls = [...document.querySelectorAll('.ctv-player-icon-btn')];
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${s}) translate(-50%, -50%)`;
+}
+addEventListener('resize', fit); fit();
+
+/* Build the More Live TV cards (same anatomy as CTV home cards) */
+function buildMore() {
+  moreTrack.innerHTML = MORE_LIVE.map((x, i) => {
+    let tags = '';
+    if (x.tag === 'live') tags = '<span class="plx-tag live">LIVE</span>';
+    else if (x.tag === 'rec') tags = '<span class="plx-tag rec">REC</span>' + (x.extra ? `<span class="plx-tag new">${x.extra}</span>` : '');
+    else if (x.tag === 'time') tags = `<span class="plx-tag time">${x.time}</span>`;
+    const score = x.score ? `<div class="plx-score"><span>${x.score[0]}</span><span class="plx-clk">${x.score[1]}</span><span>${x.score[2]}</span></div>` : '';
+    const prog = x.p ? `<div class="plx-prog"><i style="width:${x.p*100}%"></i></div>` : '';
+    return `<div class="plx-card" data-i="${i}"><div class="plx-tw"><div class="plx-thumb" style="background-image:url('${IMGBASE + x.img}')"><div class="plx-tags">${tags}</div>${score}${prog}</div><div class="plx-ring"></div></div><div class="plx-foot"><div class="plx-t">${x.t}</div><div class="plx-s">${x.s}</div></div></div>`;
+  }).join('');
+  moreChips.innerHTML = CHIPS.map((c, i) => `<div class="plx-chip ${i===0?'on':''}" data-i="${i}">${i===0?CHECK:''}<span>${c}</span></div>`).join('');
+}
+buildMore();
+const moreCardEls = [...document.querySelectorAll('.plx-card')];
+const chipEls = [...document.querySelectorAll('.plx-chip')];
+
+let zone = 'pills', pillIdx = 0, iconIdx = 0, moreIdx = 0, chipIdx = 0, lastTop = 'pills';
+let controlsVisible = true, hideTimer = null, progressTimer = null, playerIsOpen = false, playerMode = 'live';
+let trayOpen = false, currentDuration = 2160, progress = 15, selectedChip = 0;
+
+/* openPlayer(config) — call from any card's Enter handler.
+   config = { title, meta, badge:'live'|'rec'|null, channel, mode:'live'|'vod', bgColor, elapsed, duration } */
+function openPlayer(config = {}) {
+  playerTitle.textContent = config.title || 'Untitled';
+  playerMeta.textContent = config.meta || '';
+  const key = CH[config.channel];
+  channelLogo.innerHTML = config.channel ? (key ? `<img src="${IMGBASE}channels/${key}.png" alt="${config.channel}">` : config.channel) : '';
+  playerMode = config.mode || 'live';
+  badgeLive.style.display = config.badge === 'live' ? 'flex' : 'none';
+  badgeRec.style.display = config.badge === 'rec' ? 'flex' : 'none';
+  progressPlayed.className = 'ctv-player-progress-played ' + (playerMode === 'live' ? 'live' : 'vod');
+  const live = playerMode === 'live';
+  $('btnStartOver').style.display = live ? 'flex' : 'none';
+  $('btnGoLive').style.display = live ? 'flex' : 'none';
+  currentDuration = config.duration || 2160;
+  progress = config.elapsed ? config.elapsed / currentDuration * 100 : (live ? 15 : 0);
+  playerBg.style.background = config.bgColor
+    ? `linear-gradient(135deg, ${config.bgColor} 0%, #0b0d14 60%)`
+    : 'linear-gradient(135deg, #12151f 0%, #0b0d14 55%, #0f1320 100%)';
+  zone = 'pills'; pillIdx = 0; iconIdx = 0; controlsVisible = true;
+  playerControls.classList.remove('hidden');
+  closeMoreTv(); updateProgressDisplay(); updatePlayerFocus();
+  root.classList.add('open'); fit(); playerIsOpen = true;
+  playerHint.classList.remove('fade-out'); setTimeout(() => playerHint.classList.add('fade-out'), 4000);
+  clearInterval(progressTimer);
+  progressTimer = setInterval(() => { progress = Math.min(100, progress + 0.08); updateProgressDisplay(); }, 1000);
+  resetHideTimer();
+}
+function closePlayer() { root.classList.remove('open'); playerIsOpen = false; clearInterval(progressTimer); clearTimeout(hideTimer); closeMoreTv(); }
+
+function fmt(sec) { return Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0'); }
+function updateProgressDisplay() {
+  progressPlayed.style.width = progress + '%';
+  const el = $('timeElapsed');
+  el.textContent = fmt(progress * currentDuration / 100);
+  el.style.left = progress + '%';
+  $('timeRemaining').textContent = '-' + fmt((100 - progress) * currentDuration / 100);
+}
+
+function openMoreTv() { trayOpen = true; stage.classList.add('plx-tray-open'); }
+function closeMoreTv() { trayOpen = false; stage.classList.remove('plx-tray-open'); }
+
+function visiblePills() { return pillEls.filter(e => e.style.display !== 'none'); }
+function scrollMore() {
+  const x = Math.max(0, moreIdx - 3) * (376 + 32);
+  moreTrack.style.transform = `translateX(${-x}px)`;
+}
+function updatePlayerFocus() {
+  [...pillEls, ...iconBtnEls, ...moreCardEls, ...chipEls].forEach(e => e.classList.remove('f', 'focused'));
+  const vp = visiblePills();
+  if (zone === 'pills' && !vp.length) { zone = 'icons'; iconIdx = 0; }
+  if (zone === 'pills') vp[Math.min(pillIdx, vp.length - 1)].classList.add('focused');
+  else if (zone === 'icons') iconBtnEls[iconIdx].classList.add('focused');
+  else if (zone === 'moretv') moreCardEls[moreIdx].classList.add('f');
+  else if (zone === 'chips') chipEls[chipIdx].classList.add('f');
+}
+function selectChip(i) {
+  selectedChip = i;
+  chipEls.forEach((c, j) => { c.classList.toggle('on', j === i); c.innerHTML = (j === i ? CHECK : '') + `<span>${CHIPS[j]}</span>`; });
+}
+function playCard(i) {
+  const x = MORE_LIVE[i];
+  openPlayer({ title: x.t, meta: x.meta, badge: x.badge === undefined ? 'live' : x.badge, channel: x.channel, mode: 'live', elapsed: Math.max(300, (x.p || .15) * 2160) });
+}
+
+function showControls() { controlsVisible = true; playerControls.classList.remove('hidden'); resetHideTimer(); }
+function hideControls() { controlsVisible = false; playerControls.classList.add('hidden'); closeMoreTv(); zone = 'pills'; pillIdx = 0; updatePlayerFocus(); }
+function resetHideTimer() { clearTimeout(hideTimer); hideTimer = setTimeout(hideControls, 6000); }
+
+window.addEventListener('keydown', e => {
+  if (!playerIsOpen) return;
+  e.stopImmediatePropagation();
+  if (!controlsVisible) { e.preventDefault(); showControls(); return; }
+  showControls();
+  const vp = visiblePills(), k = e.key;
+  if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' ','Escape','Backspace'].includes(k)) e.preventDefault();
+  switch (k) {
+    case 'Escape': case 'Backspace':
+      if (trayOpen) { closeMoreTv(); zone = lastTop; } else closePlayer();
+      break;
+    case 'ArrowLeft':
+      if (zone === 'pills') pillIdx = Math.max(0, pillIdx - 1);
+      else if (zone === 'icons') { if (iconIdx === 0 && vp.length) { zone = 'pills'; pillIdx = vp.length - 1; } else iconIdx = Math.max(0, iconIdx - 1); }
+      else if (zone === 'moretv') { moreIdx = Math.max(0, moreIdx - 1); scrollMore(); }
+      else if (zone === 'chips') chipIdx = Math.max(0, chipIdx - 1);
+      break;
+    case 'ArrowRight':
+      if (zone === 'pills') { if (pillIdx >= vp.length - 1) { zone = 'icons'; iconIdx = 0; } else pillIdx++; }
+      else if (zone === 'icons') iconIdx = Math.min(iconBtnEls.length - 1, iconIdx + 1);
+      else if (zone === 'moretv') { moreIdx = Math.min(moreCardEls.length - 1, moreIdx + 1); scrollMore(); }
+      else if (zone === 'chips') chipIdx = Math.min(chipEls.length - 1, chipIdx + 1);
+      break;
+    case 'ArrowDown':
+      if (zone === 'pills' || zone === 'icons') { lastTop = zone; openMoreTv(); zone = 'moretv'; }
+      else if (zone === 'moretv') zone = 'chips';
+      break;
+    case 'ArrowUp':
+      if (zone === 'chips') zone = 'moretv';
+      else if (zone === 'moretv') { closeMoreTv(); zone = lastTop; }
+      break;
+    case 'Enter': case ' ':
+      if (zone === 'pills' && vp.length) {
+        const a = vp[Math.min(pillIdx, vp.length - 1)].dataset.action;
+        progress = a === 'startover' ? 0 : 98; updateProgressDisplay();
+      } else if (zone === 'moretv') playCard(moreIdx);
+      else if (zone === 'chips') selectChip(chipIdx);
+      break;
+  }
+  updatePlayerFocus();
+}, true);
+
+moreCardEls.forEach((c, i) => c.addEventListener('click', () => playCard(i)));
+chipEls.forEach((c, i) => c.addEventListener('click', () => selectChip(i)));
+
+window.openPlayer = openPlayer; window.closePlayer = closePlayer; window.isPlayerOpen = () => playerIsOpen;
+})();
+openPlayer({ title: 'Billions', meta: 'S7 E3 \u2022 Drama \u2022 TV-MA', badge: 'live', channel: 'Showtime', mode: 'live', elapsed: 327, duration: 3600 });
+</script></body></html>

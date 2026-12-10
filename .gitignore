@@ -1,0 +1,3 @@
+.DS_Store
+# .mov originals exceed GitHub's 100 MB limit (some are 100-230 MB); the .mp4 versions are in the repo
+*.mov
